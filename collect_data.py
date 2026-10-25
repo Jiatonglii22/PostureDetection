@@ -1,5 +1,8 @@
 
+import argparse
 import csv
+import os
+import sys
 import time
 import serial
 
@@ -16,6 +19,21 @@ HEADER = [
 ]
 
 duration_seconds = 60  # Record for 60 seconds
+
+# Optional command-line overrides, e.g.:
+#   python collect_data.py good_01.csv --port COM5 --duration 60
+parser = argparse.ArgumentParser(description="Record XIAO sensor data to CSV.")
+parser.add_argument("output", nargs="?", default=OUTPUT_FILE)
+parser.add_argument("--port", default=PORT)
+parser.add_argument("--duration", type=float, default=duration_seconds)
+args = parser.parse_args()
+PORT = args.port
+OUTPUT_FILE = args.output
+duration_seconds = args.duration
+
+# Avoid accidentally overwriting a previous recording
+if os.path.exists(OUTPUT_FILE):
+    sys.exit(f"{OUTPUT_FILE} already exists. Choose a new filename.")
 
 print("Connecting to XIAO...")
 print("Close Arduino Serial Monitor before running this script.")

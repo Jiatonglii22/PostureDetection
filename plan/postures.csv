@@ -1,0 +1,16 @@
+label,group,type,duration_s,reps,instructions,purpose
+seated_upright,seated,static,60,,"Sit back in chair, feet flat, spine neutral, eyes level with screen. Type normally.",Baseline good posture; recorded first in every session
+seated_slouch,seated,static,60,,"Pelvis rolled back, rounded lower and upper back, shoulders forward. Type normally.",Classic slouch: both sensors flex
+seated_tech_neck,seated,static,60,,Upright-ish lower back but head and upper back bent down looking at phone held in lap. Scroll on phone.,"Tech neck: mainly upper sensor flexes, lower stays near neutral"
+seated_forward_lean,seated,static,60,,"Lean toward monitor by hinging at the hips with a straight back, elbows on desk.",Hard negative: torso tilted but spine not rounded; must not be confused with slouch
+seated_reclined,seated,static,60,,"Lean back against backrest, hips slid slightly forward. Use mouse/phone.",Backward tilt; common relaxed posture
+seated_lean_left,seated,static,60,,"Lean onto left armrest/elbow, trunk side-bent left.",Lateral asymmetry (roll axis)
+seated_lean_right,seated,static,60,,"Lean onto right armrest/elbow, trunk side-bent right.",Lateral asymmetry (roll axis)
+seated_twist,seated,static,60,,Upper body rotated ~45 deg toward a second screen/document on one side; alternate sides at 30 s.,Rotation between upper and lower back (gyro yaw)
+standing_upright,standing,static,60,,"Stand tall, weight even, arms relaxed.",Standing baseline
+standing_slouch,standing,static,60,,"Shoulders rounded, hips pushed forward (swayback), weight on heels.",Standing bad posture
+standing_tech_neck,standing,static,60,,"Stand and look down at phone held at waist height, scrolling.",Tech neck while standing; tests orientation-independence
+lift_squat,dynamic,repetitions,90,10,"Pick up a light box from the floor bending knees, back straight; put it back. 10 reps, pause ~2 s standing between reps.",Safe lifting technique
+lift_stoop,dynamic,repetitions,90,10,"Pick up the same box with straight legs, rounding the back; put it back. 10 reps, pause ~2 s between reps.",Unsafe lifting; lower sensor flexes strongly
+sit_to_stand,dynamic,repetitions,90,10,"Stand up from the chair and sit back down. 10 reps, pause ~2 s in each position.",Transitions; teaches model what is not a posture
+walking,dynamic,continuous,60,,Walk normally around the room / hallway.,Activity / null class

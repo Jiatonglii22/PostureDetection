@@ -130,7 +130,7 @@ Use the actual port shown on your computer.
 6. Run:
 
 ```bash
-python3 collect_data.py
+python3 collect_data.py data/{file_name} --port {port_num} --duration {duration}
 ```
 
 The current script records for 60 seconds by default. To change the recording duration, modify:

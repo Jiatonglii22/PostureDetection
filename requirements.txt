@@ -1,0 +1,18 @@
+
+# Data manipulation
+pandas
+numpy
+
+# Visualization
+matplotlib
+seaborn
+
+# Signal processing
+scipy
+
+# Machine learning
+scikit-learn
+
+# Notebook support (optional)
+jupyter
+ipykernel

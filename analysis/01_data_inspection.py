@@ -92,7 +92,7 @@ for file in sorted(RAW_DIR.rglob("*.csv")):
 summary = pd.DataFrame(results)
 
 summary.to_csv(
-    OUTPUT_DIR / "recording_quality_summary.csv",
+    OUTPUT_DIR / "raw_inspection_summary.csv",
     index=False
 )
 
@@ -110,6 +110,6 @@ if not summary.empty:
     print("\nRecording duration:")
     print(summary["duration_s"].describe())
 
-    print("\nSaved recording_quality_summary.csv")
+    print("\nSaved raw_inspection_summary.csv")
 else:
     print("No valid CSV recordings found.")

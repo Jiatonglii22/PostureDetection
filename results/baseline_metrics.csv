@@ -1,0 +1,11 @@
+task,calibration,accuracy_mean,accuracy_worst_person,accuracy_best_person,macro_f1_mean,majority_baseline_accuracy
+upright_vs_slouch,none,0.824,0.722,1.0,0.818,0.444
+upright_vs_slouch,other_session,0.906,0.75,1.0,0.899,0.444
+seated_4_postures,none,0.458,0.33,0.612,0.398,0.262
+seated_4_postures,other_session,0.513,0.337,0.652,0.439,0.262
+seated_8_postures,none,0.583,0.431,0.664,0.513,0.128
+seated_8_postures,other_session,0.634,0.52,0.748,0.604,0.128
+activity,none,0.902,0.884,0.921,0.866,0.485
+activity,other_session,0.797,0.796,0.8,0.66,0.485
+all_15_labels,none,0.559,0.462,0.639,0.493,0.093
+all_15_labels,other_session,0.561,0.474,0.66,0.505,0.093

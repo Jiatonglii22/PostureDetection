@@ -27,6 +27,29 @@ EXPECTED_COLUMNS = [
 
 SENSOR_COLUMNS = EXPECTED_COLUMNS[1:]
 
+# The upper sensor appears to have been remounted rotated 180 degrees about
+# its x axis when P01 resumed session 2 on 3-Nov. A 180-degree x rotation negates
+# the y and z axes of both the accelerometer and the gyroscope. The raw files
+# stay untouched; the correction is applied here. Evidence and rationale are in
+# docs/baseline_pipeline.md.
+UPPER_FLIPPED_RECORDINGS = {
+    "P01_s2_lift_squat",
+    "P01_s2_lift_stoop",
+    "P01_s2_seated_forward_lean",
+    "P01_s2_seated_lean_left",
+    "P01_s2_seated_reclined",
+    "P01_s2_seated_slouch",
+    "P01_s2_seated_tech_neck",
+    "P01_s2_seated_twist",
+    "P01_s2_sit_to_stand",
+    "P01_s2_standing_slouch",
+    "P01_s2_standing_tech_neck",
+    "P01_s2_standing_upright",
+    "P01_s2_walking",
+}
+
+UPPER_FLIP_COLUMNS = ["ay_upper", "az_upper", "gy_upper", "gz_upper"]
+
 
 # --------------------------------------------------
 # 2. IDENTIFY RECORDING METADATA
@@ -94,6 +117,12 @@ def preprocess_recording(file_path):
         keep="first"
     ).reset_index(drop=True)
 
+    # Correct the upper sensor's mounting where it was flipped
+    upper_flip_corrected = file_path.stem in UPPER_FLIPPED_RECORDINGS
+
+    if upper_flip_corrected:
+        df[UPPER_FLIP_COLUMNS] = -df[UPPER_FLIP_COLUMNS]
+
     # Calculate elapsed time within this recording
     if len(df) > 0:
         df["elapsed_s"] = (
@@ -155,6 +184,7 @@ def preprocess_recording(file_path):
         "original_rows": original_rows,
         "processed_rows": len(df),
         "removed_duplicate_timestamps": int(duplicate_count),
+        "upper_flip_corrected": upper_flip_corrected,
         "median_interval_ms": median_interval_ms,
         "estimated_sampling_rate_hz": sampling_rate_hz,
         "duration_s": duration_s,
@@ -230,6 +260,7 @@ print("PREPROCESSING COMPLETE")
 print("-----------------------------------")
 
 print(f"Successful recordings: {len(quality_df)}")
+print(f"Upper-sensor flips corrected: {quality_df['upper_flip_corrected'].sum()}")
 print(f"Total samples: {len(combined_df):,}")
 
 print(

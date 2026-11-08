@@ -8,6 +8,7 @@ raw_dir = Path("data/raw")
 postures = [
     "seated_upright",
     "seated_slouch",
+    "seated_tech_neck",
     "seated_forward_lean"
 ]
 

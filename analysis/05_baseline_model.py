@@ -138,9 +138,36 @@ FIGURE_TASKS = ["upright_vs_slouch", "seated_3_postures"]
 windows = pd.read_csv(PROCESSED_DIR / "window_features.csv")
 baselines = pd.read_csv(PROCESSED_DIR / "session_baselines.csv")
 
+# Features are whatever 04_extract_features.py produced: brace only, or brace + AirPods
 MEAN_COLUMNS = [c for c in windows.columns if c.startswith("mean_")]
 STD_COLUMNS = [c for c in windows.columns if c.startswith("std_")]
 FEATURE_COLUMNS = MEAN_COLUMNS + STD_COLUMNS
+print(f"Features per window: {len(FEATURE_COLUMNS)} "
+      f"({'brace + AirPods' if any('airpods' in c for c in FEATURE_COLUMNS) else 'brace only'})")
+
+# The evaluation holds out one person at a time, and calibration uses the
+# upright recording from each person's other session. Check both are possible
+# before training anything.
+participants = sorted(windows["participant"].unique())
+if len(participants) < 2:
+    raise SystemExit(
+        f"Need recordings from at least 2 participants to test on held-out people; "
+        f"found {participants}."
+    )
+available_baselines = (
+    set(zip(baselines["participant"], baselines["session"])) if not baselines.empty else set()
+)
+missing_baselines = []
+for person, session in windows[["participant", "session"]].drop_duplicates().itertuples(index=False):
+    needed = (person, OTHER_SESSION.get(session, "?"))
+    if needed not in available_baselines:
+        missing_baselines.append(f"{needed[0]}_{needed[1]}_seated_upright")
+missing_baselines = sorted(set(missing_baselines))
+if missing_baselines:
+    raise SystemExit(
+        "Calibration needs these seated upright recordings (s1 and s2 for every "
+        "participant):\n  " + "\n  ".join(missing_baselines)
+    )
 
 
 def calibrated_features(data):
@@ -210,6 +237,8 @@ def tech_neck_behavior(build_model, features, data, class_map):
     for person in sorted(data["participant"].unique()):
         held_out = (data["participant"] == person).to_numpy()
         train = in_task & ~held_out
+        if not (tech_neck & held_out).any():
+            continue
         predictions = []
 
         for seed in SEEDS:

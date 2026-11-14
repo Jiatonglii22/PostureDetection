@@ -3,6 +3,18 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
+def align_imu_to_host_clock(timestamp_ms, host_timestamp_ns):
+    """Convert Arduino timestamps (ms since boot) to computer epoch time in ns.
+
+    Each serial line arrives on the computer a little after the Arduino stamped
+    it. The smallest observed difference is the best estimate of the offset
+    between the two clocks (the line with the least transmission delay).
+    """
+    arduino_ns = np.asarray(timestamp_ms, dtype=np.int64) * 1_000_000
+    host_ns = np.asarray(host_timestamp_ns, dtype=np.int64)
+    return arduino_ns + int(np.min(host_ns - arduino_ns))
+
+
 def synchronize(imu_file, airpods_file, output_file, tolerance_ms=15):
     # load both CSV recordings
     imu = pd.read_csv(imu_file)
@@ -51,13 +63,9 @@ def synchronize(imu_file, airpods_file, output_file, tolerance_ms=15):
     # Python host timestamps are nanoseconds since Unix epoch.
     # estimate the offset using the smallest observed serial receipt delay (approximation) 
 
-    arduino_ns = (imu["timestamp_ms"].to_numpy(dtype=np.int64) * 1_000_000)
-    host_ns = imu["host_timestamp_ns"].to_numpy(dtype=np.int64)
-
-    estimated_offset_ns = int(np.min(host_ns - arduino_ns))
-
-    # convert Arduino timestamps to estimated epoch time
-    imu["aligned_timestamp_ns"] = (arduino_ns + estimated_offset_ns)
+    imu["aligned_timestamp_ns"] = align_imu_to_host_clock(
+        imu["timestamp_ms"], imu["host_timestamp_ns"]
+    )
 
     airpods["sensor_timestamp_ns"] = (airpods["sensor_timestamp_ns"].astype("int64"))
 

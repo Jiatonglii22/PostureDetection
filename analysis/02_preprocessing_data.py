@@ -1,38 +1,49 @@
 
-from pathlib import Path
+"""Clean every recording and stack them into one table.
+
+Usage:
+    python analysis/02_preprocessing_data.py                    # data/combined (brace + AirPods)
+    python analysis/02_preprocessing_data.py --source brace_only   # older brace-only recordings
+
+Output: data/processed/combined_sensor_data.csv
+        data/processed/recording_quality_summary.csv
+"""
+
+import argparse
 
 import numpy as np
 import pandas as pd
+
+from data_sources import ROOT, SENSOR_COLUMNS as SOURCE_SENSOR_COLUMNS
+from data_sources import SOURCES, add_source_argument, parse_filename
 
 
 # --------------------------------------------------
 # 1. PATHS AND CONFIGURATION
 # --------------------------------------------------
 
-ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description="Preprocess recordings.")
+add_source_argument(parser)
+args = parser.parse_args()
 
-RAW_DIR = ROOT / "data" / "raw"
+RAW_DIR = SOURCES[args.source]
 PROCESSED_DIR = ROOT / "data" / "processed"
 
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-# Expected columns in every recording
-EXPECTED_COLUMNS = [
-    "timestamp_ms",
-    "ax_upper", "ay_upper", "az_upper",
-    "gx_upper", "gy_upper", "gz_upper",
-    "ax_lower", "ay_lower", "az_lower",
-    "gx_lower", "gy_lower", "gz_lower",
-]
+SENSOR_COLUMNS = SOURCE_SENSOR_COLUMNS[args.source]
 
-SENSOR_COLUMNS = EXPECTED_COLUMNS[1:]
+# Columns kept from every recording
+EXPECTED_COLUMNS = ["timestamp_ms"] + SENSOR_COLUMNS
 
 # The upper sensor appears to have been remounted rotated 180 degrees about
 # its x axis when P01 resumed session 2 on 3-Nov. A 180-degree x rotation negates
 # the y and z axes of both the accelerometer and the gyroscope. The raw files
 # stay untouched; the correction is applied here. Evidence and rationale are in
 # docs/baseline_pipeline.md.
-UPPER_FLIPPED_RECORDINGS = {
+# Only applies to the brace-only recordings in data/raw_imu_brace_only: a new combined
+# recording can reuse one of these names without the sensor being flipped.
+UPPER_FLIPPED_RECORDINGS = set() if args.source != "brace_only" else {
     "P01_s2_lift_squat",
     "P01_s2_lift_stoop",
     "P01_s2_seated_forward_lean",
@@ -52,30 +63,7 @@ UPPER_FLIP_COLUMNS = ["ay_upper", "az_upper", "gy_upper", "gz_upper"]
 
 
 # --------------------------------------------------
-# 2. IDENTIFY RECORDING METADATA
-# --------------------------------------------------
-
-def parse_filename(file_path):
-    """
-    Expected filename:
-    P01_s1_seated_upright.csv
-
-    Returns participant, session, and posture.
-    """
-    parts = file_path.stem.split("_", 2)
-
-    if len(parts) != 3:
-        raise ValueError(
-            f"Unexpected filename format: {file_path.name}"
-        )
-
-    participant, session, posture = parts
-
-    return participant, session, posture
-
-
-# --------------------------------------------------
-# 3. PROCESS ONE RECORDING
+# 2. PROCESS ONE RECORDING
 # --------------------------------------------------
 
 def preprocess_recording(file_path):
@@ -96,12 +84,13 @@ def preprocess_recording(file_path):
         )
 
     # Keep only the expected columns
-    df = df[EXPECTED_COLUMNS].copy()
+    extra_columns = ["alignment_error_ms"] if "alignment_error_ms" in df.columns else []
+    df = df[EXPECTED_COLUMNS + extra_columns].copy()
 
     original_rows = len(df)
 
     # Convert measurements to numeric
-    for col in EXPECTED_COLUMNS:
+    for col in EXPECTED_COLUMNS + extra_columns:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
     # Remove rows without valid timestamps
@@ -192,24 +181,27 @@ def preprocess_recording(file_path):
         "sensor_missing_pct": sensor_missing_pct,
     }
 
-    return df, quality
+    if extra_columns:
+        quality["median_pairing_gap_ms"] = df["alignment_error_ms"].median()
+
+    return df.drop(columns=extra_columns), quality
 
 
 # --------------------------------------------------
-# 4. PROCESS ALL RECORDINGS
+# 3. PROCESS ALL RECORDINGS
 # --------------------------------------------------
 
 all_recordings = []
 quality_reports = []
 
-csv_files = sorted(RAW_DIR.rglob("*.csv"))
+csv_files = sorted(RAW_DIR.glob("*.csv"))
 
 if not csv_files:
     raise FileNotFoundError(
         f"No CSV files found in {RAW_DIR}"
     )
 
-print(f"Found {len(csv_files)} recordings.\n")
+print(f"Found {len(csv_files)} recordings in {RAW_DIR} ({args.source}).\n")
 
 for file_path in csv_files:
 
@@ -229,7 +221,7 @@ for file_path in csv_files:
 
 
 # --------------------------------------------------
-# 5. COMBINE AND SAVE RESULTS
+# 4. COMBINE AND SAVE RESULTS
 # --------------------------------------------------
 
 if not all_recordings:
@@ -252,7 +244,7 @@ quality_df.to_csv(quality_path, index=False)
 
 
 # --------------------------------------------------
-# 6. PRINT SUMMARY
+# 5. PRINT SUMMARY
 # --------------------------------------------------
 
 print("\n-----------------------------------")

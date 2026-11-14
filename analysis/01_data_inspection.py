@@ -1,36 +1,43 @@
+"""Check every recording's columns, sampling rate, duration and timestamp quality.
 
-from pathlib import Path
-import pandas as pd
+Usage:
+    python analysis/01_data_inspection.py                    # data/combined (brace + AirPods)
+    python analysis/01_data_inspection.py --source brace_only  # older brace-only recordings
+
+Output: data/processed/raw_inspection_summary.csv
+"""
+
+import argparse
+
 import numpy as np
+import pandas as pd
 
-# Project paths
-ROOT = Path(__file__).resolve().parents[1]
-RAW_DIR = ROOT / "data" / "raw"
+from data_sources import ROOT, SENSOR_COLUMNS, SOURCES, add_source_argument, parse_filename
+
+parser = argparse.ArgumentParser(description="Inspect raw recordings.")
+add_source_argument(parser)
+args = parser.parse_args()
+
+RAW_DIR = SOURCES[args.source]
 OUTPUT_DIR = ROOT / "data" / "processed"
-
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-EXPECTED_COLUMNS = [
-    "timestamp_ms",
-    "ax_upper", "ay_upper", "az_upper",
-    "gx_upper", "gy_upper", "gz_upper",
-    "ax_lower", "ay_lower", "az_lower",
-    "gx_lower", "gy_lower", "gz_lower"
-]
+SENSOR_COLS = SENSOR_COLUMNS[args.source]
+EXPECTED_COLUMNS = ["timestamp_ms"] + SENSOR_COLS
+if args.source == "combined":
+    EXPECTED_COLUMNS += ["alignment_error_ms"]
 
 results = []
 
-for file in sorted(RAW_DIR.rglob("*.csv")):
+for file in sorted(RAW_DIR.glob("*.csv")):
 
     df = pd.read_csv(file)
 
-    # Extract metadata from filename
-    # Example: P01_s1_seated_forward_lean.csv
-    parts = file.stem.split("_")
-
-    participant = parts[0] if len(parts) > 0 else None
-    session = parts[1] if len(parts) > 1 else None
-    posture = "_".join(parts[2:]) if len(parts) > 2 else None
+    try:
+        participant, session, posture = parse_filename(file)
+    except ValueError as error:
+        print(error)
+        continue
 
     # Validate columns
     missing_columns = [
@@ -62,17 +69,18 @@ for file in sorted(RAW_DIR.rglob("*.csv")):
     # Timestamp quality
     duplicate_timestamps = timestamps.duplicated().sum()
     nonpositive_intervals = (dt <= 0).sum()
+    # In combined files, a gap also appears where a brace sample had no AirPods
+    # sample close enough to pair with, because the sync drops that row.
     large_gaps = (dt > 1.5 * median_dt).sum()
 
     # Missing sensor values
-    sensor_cols = EXPECTED_COLUMNS[1:]
     missing_pct = (
-        df[sensor_cols].isna().sum().sum()
-        / (len(df) * len(sensor_cols)) * 100
+        df[SENSOR_COLS].isna().sum().sum()
+        / (len(df) * len(SENSOR_COLS)) * 100
         if len(df) > 0 else np.nan
     )
 
-    results.append({
+    row = {
         "filename": file.name,
         "participant": participant,
         "session": session,
@@ -85,8 +93,15 @@ for file in sorted(RAW_DIR.rglob("*.csv")):
         "missing_sensor_pct": missing_pct,
         "duplicate_timestamps": duplicate_timestamps,
         "nonpositive_intervals": nonpositive_intervals,
-        "large_gaps": large_gaps
-    })
+        "large_gaps": large_gaps,
+    }
+
+    if args.source == "combined":
+        # how far apart each brace sample and its paired AirPods sample are
+        row["median_pairing_gap_ms"] = df["alignment_error_ms"].median()
+        row["max_pairing_gap_ms"] = df["alignment_error_ms"].max()
+
+    results.append(row)
 
 # Export summary
 summary = pd.DataFrame(results)
@@ -96,7 +111,7 @@ summary.to_csv(
     index=False
 )
 
-print("\nDATASET SUMMARY")
+print(f"\nDATASET SUMMARY ({args.source}: {RAW_DIR})")
 print("======================")
 
 if not summary.empty:
@@ -109,6 +124,11 @@ if not summary.empty:
 
     print("\nRecording duration:")
     print(summary["duration_s"].describe())
+
+    short = summary[summary["duration_s"] < 30]
+    if not short.empty:
+        print("\nRecordings shorter than 30 s:")
+        print(short[["filename", "duration_s"]].to_string(index=False))
 
     print("\nSaved raw_inspection_summary.csv")
 else:

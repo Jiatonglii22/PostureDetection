@@ -167,6 +167,18 @@ data/combined/P01_s1_seated_upright.csv      synchronized
 
 The receiver refuses names that already exist or postures it doesn't recognize. On Windows, allow Python through the firewall if the receiver never shows incoming packets.
 
+Recordings made before the AirPods (brace only) are kept separately in `data/raw_imu_brace_only/`.
+
+**Check the sync.** Start each recording with a quick forward bow (head and torso together), then run:
+
+```bash
+python analysis/sync_check.py P01_s1_seated_upright
+```
+
+It saves `results/sync_check/P01_s1_seated_upright.png`, showing the rotation speed of all three sensors on one clock. The bow should spike at the same moment in every panel.
+
+**Analysis.** The scripts in `analysis/` read `data/combined/` by default and use the AirPods columns as extra features. Add `--source brace_only` to `01_data_inspection.py`, `02_preprocessing_data.py` and `03_eda.py` to rerun the older brace-only recordings.
+
 ## 9. Output Data
 
 The script generates `posture_data.csv` in the current working directory, unless `OUTPUT_FILE` specifies a different location.

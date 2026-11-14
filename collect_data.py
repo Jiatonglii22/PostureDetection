@@ -5,7 +5,6 @@ import os
 import sys
 import time
 import serial
-from pathlib import Path 
 
 PORT = "/dev/cu.usbmodem1101"
 BAUD_RATE = 115200
@@ -16,9 +15,7 @@ HEADER = [
     "ax_upper", "ay_upper", "az_upper",
     "gx_upper", "gy_upper", "gz_upper",
     "ax_lower", "ay_lower", "az_lower",
-    "gx_lower", "gy_lower", "gz_lower",
-    "host_timestamp_ns", # real-world time 
-    "host_monotonic_ns" # steady progression of time from fixed starting point 
+    "gx_lower", "gy_lower", "gz_lower"
 ]
 
 duration_seconds = 60  # Record for 60 seconds
@@ -29,12 +26,10 @@ parser = argparse.ArgumentParser(description="Record XIAO sensor data to CSV.")
 parser.add_argument("output", nargs="?", default=OUTPUT_FILE)
 parser.add_argument("--port", default=PORT)
 parser.add_argument("--duration", type=float, default=duration_seconds)
-parser.add_argument("--stop-file", default=None, help="File created by controller to stop recording")
 args = parser.parse_args()
 PORT = args.port
 OUTPUT_FILE = args.output
 duration_seconds = args.duration
-stop_file = Path(args.stop_file) if args.stop_file else None 
 
 # Avoid accidentally overwriting a previous recording
 if os.path.exists(OUTPUT_FILE):
@@ -43,7 +38,7 @@ if os.path.exists(OUTPUT_FILE):
 print("Connecting to XIAO...")
 print("Close Arduino Serial Monitor before running this script.")
 
-with serial.Serial(PORT, BAUD_RATE, timeout=0.3) as ser:
+with serial.Serial(PORT, BAUD_RATE, timeout=2) as ser:
     time.sleep(2)
     ser.reset_input_buffer()
 
@@ -58,16 +53,7 @@ with serial.Serial(PORT, BAUD_RATE, timeout=0.3) as ser:
 
         try:
             while time.time() - start_time < duration_seconds:
-                if stop_file and stop_file.exists(): 
-                    print("Stop requested by recorder controller")
-                    break 
-
-                line = ser.readline()
-                
-                host_timestamp_ns = time.time_ns() 
-                host_monotonic_ns = time.monotonic_ns() 
-                                
-                line = line.decode(
+                line = ser.readline().decode(
                     "utf-8", errors="ignore"
                 ).strip()
 
@@ -77,18 +63,13 @@ with serial.Serial(PORT, BAUD_RATE, timeout=0.3) as ser:
                 values = line.split(",")
 
                 # Skip header, errors, and incomplete readings
-                if len(values) != len(HEADER) - 2: # arduino transmits 13 columns 
+                if len(values) != len(HEADER):
                     continue
 
                 try:
                     [float(value) for value in values]
                 except ValueError:
                     continue
-
-                values.extend([
-                    host_timestamp_ns, # receipt timestamp 
-                    host_monotonic_ns
-                ])
 
                 writer.writerow(values)
                 rows_saved += 1

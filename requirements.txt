@@ -7,11 +7,6 @@ numpy
 matplotlib
 seaborn
 
-# Synchronization 
-pyserial 
-fastapi 
-uvicorn
-
 # Signal processing
 scipy
 

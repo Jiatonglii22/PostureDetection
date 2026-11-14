@@ -143,6 +143,30 @@ Press `Ctrl+C` to stop recording early.
 
 The script prints progress updates and reports the number of saved samples when recording ends.
 
+### Recording with AirPods (head/neck)
+
+`airpods_receiver.py` receives AirPods head motion from the Sensor Logger app over Wi-Fi and starts the brace recording automatically. Run one receiver per recording, named `P{participant}_s{session}_{posture}`:
+
+```bash
+python airpods_receiver.py P01_s1_seated_upright
+```
+
+The XIAO's serial port is found automatically. Add `--port {port_num}` to choose one yourself.
+
+1. Make sure the phone and computer are on the same Wi-Fi. In Sensor Logger, turn on HTTP push to `http://{computer_ip}:8000/airpods` and enable Headphone motion.
+2. Start the receiver, then press **Start** in Sensor Logger. The first AirPods packet starts the Arduino recording.
+3. Press **Stop** on the phone, then `Ctrl+C` in the terminal. The receiver stops the Arduino and synchronizes the two recordings.
+
+All three files share the recording name:
+
+```text
+data/raw_imu/P01_s1_seated_upright.csv       brace IMUs
+data/raw_airpods/P01_s1_seated_upright.csv   AirPods
+data/combined/P01_s1_seated_upright.csv      synchronized
+```
+
+The receiver refuses names that already exist or postures it doesn't recognize. On Windows, allow Python through the firewall if the receiver never shows incoming packets.
+
 ## 9. Output Data
 
 The script generates `posture_data.csv` in the current working directory, unless `OUTPUT_FILE` specifies a different location.

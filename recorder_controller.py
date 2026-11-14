@@ -1,111 +1,145 @@
-
+import os
 import subprocess
 import sys
 from pathlib import Path
-from sync_sensors import synchronize 
 
-CURRENT_SESSION = None
-ARDUINO_PROCESS = None
+from sync_sensors import synchronize
 
-# store locations of Arduino recording 
-ARDUINO_FILE = None 
-STOP_FILE = None 
+IMU_DIR = Path("data/raw_imu")
+AIRPODS_DIR = Path("data/raw_airpods")
+COMBINED_DIR = Path("data/combined")
+RUNTIME_DIR = Path("data/runtime")
 
-def start_arduino_recording(filename, port=None):
-    global ARDUINO_PROCESS
-    ARDUINO_FILE = Path("data/raw_imu") / filename
-    ARDUINO_FILE.parent.mkdir(parents=True, exist_ok=True)
+# safety cap so the Arduino stops on its own if the receiver never signals it
+MAX_DURATION_S = 15 * 60
 
-    STOP_FILE = Path("data/runtime") / f"{filename}.stop"
-    STOP_FILE.parent.mkdir(parents=True, exist_ok=True)
-
-    command = [
-        sys.executable, 
-        "collect_data.py", 
-        str(ARDUINO_FILE), 
-        "--duration", "120", # seconds 
-        "--stop-file", str(STOP_FILE)
-    ]
-
-    if port: 
-        command.extend(["--port", port])
-
-    ARDUINO_PROCESS = subprocess.Popen(command)
-    print(f"Started Arduino recording: {ARDUINO_FILE}")
+# how long to wait for collect_data.py to close its CSV after the stop signal
+STOP_TIMEOUT_S = 8
 
 
-def handle_sensor_logger_session(session_id, filename, port=None):
-    global CURRENT_SESSION
+class Recording:
+    """One recording: one iPhone session, one Arduino file, one AirPods file.
 
-    if not session_id:
-        return
+    All three output files share the same name, e.g. P01_s1_seated_upright.csv:
+        data/raw_imu/<name>.csv       brace IMUs (Arduino)
+        data/raw_airpods/<name>.csv   AirPods head motion
+        data/combined/<name>.csv      synchronized result
+    """
 
-    if CURRENT_SESSION is None: 
-        start_arduino_recording(session_id, filename, port)
-        CURRENT_SESSION = session_id 
+    def __init__(self, name, port=None):
+        self.name = name
+        self.port = port
 
-    # prevents two sessions from combining into the same file 
-    elif session_id != CURRENT_SESSION: 
-        raise ValueError("Different sensor logger session is already active")
+        self.imu_file = IMU_DIR / f"{name}.csv"
+        self.airpods_file = AIRPODS_DIR / f"{name}.csv"
+        self.combined_file = COMBINED_DIR / f"{name}.csv"
+        self.stop_file = RUNTIME_DIR / f"{name}.stop"
 
-def finalize_recording(airpods_file):
-    global ARDUINO_PROCESS, ARDUINO_FILE, STOP_FILE
+        self.session_id = None
+        self.process = None
+        self._warned_arduino_exit = False
 
-    # nothing to synchronize if the Arduino never started
-    if ARDUINO_PROCESS is None:
-        print("No Arduino recording was started.")
-        return
+    def existing_files(self):
+        """Output files that already exist (recording would overwrite them)."""
+        return [
+            path
+            for path in (self.imu_file, self.airpods_file, self.combined_file)
+            if path.exists()
+        ]
 
-    print("Finishing recording...")
+    def accept(self, session_id):
+        """Return True if a packet from this iPhone session belongs to this recording.
 
-    # tell collect_data.py to stop collecting data
-    STOP_FILE.touch()
+        The first session seen starts the Arduino. Packets from any other session
+        are ignored so two sessions never end up in the same files.
+        """
+        if not session_id:
+            return False
 
-    try:
-        # wait for collect_data.py to exit and close its CSV
-        ARDUINO_PROCESS.wait(timeout=8)
+        if self.session_id is None:
+            self.session_id = session_id
+            self._start_arduino()
+            return True
 
-    except subprocess.TimeoutExpired:
-        # avoid synchronizing while the Arduino CSV is still open
-        print("Arduino recording did not stop in time.")
-        print("Synchronization skipped to protect the raw data.")
-        return
+        if session_id != self.session_id:
+            return False
 
-    finally:
-        # remove the stop signal after the recording
-        STOP_FILE.unlink(missing_ok=True)
+        self._check_arduino_alive()
+        return True
 
-    # check that the Arduino process exited successfully
-    if ARDUINO_PROCESS.returncode != 0:
-        print("Arduino recording ended with an error.")
-        print("Synchronization skipped.")
-        return
+    def _start_arduino(self):
+        for folder in (IMU_DIR, AIRPODS_DIR, RUNTIME_DIR):
+            folder.mkdir(parents=True, exist_ok=True)
 
-    # both recording files must exist
-    airpods_file = Path(airpods_file)
+        # a stop file left over from a crashed run would end the recording instantly
+        self.stop_file.unlink(missing_ok=True)
 
-    if not ARDUINO_FILE.exists() or not airpods_file.exists():
-        print("Missing Arduino or AirPods recording.")
-        return
+        command = [
+            sys.executable,
+            "collect_data.py",
+            str(self.imu_file),
+            "--duration", str(MAX_DURATION_S),
+            "--stop-file", str(self.stop_file),
+        ]
+        if self.port:
+            command.extend(["--port", self.port])
 
-    # Processed file uses the same participant/session/posture name
-    output_file = Path("data/combined") / airpods_file.name
-    output_file.parent.mkdir(parents=True, exist_ok=True)
+        # Run the Arduino recorder in its own process group so Ctrl+C in this
+        # terminal only stops the receiver. The receiver then stops the Arduino
+        # through the stop file and waits for it to close its CSV cleanly.
+        kwargs = {}
+        if os.name == "nt":
+            kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+        else:
+            kwargs["start_new_session"] = True
 
-    if output_file.exists():
-        print(f"Processed file already exists: {output_file}")
-        return
+        self.process = subprocess.Popen(command, **kwargs)
+        print(f"Started Arduino recording: {self.imu_file}")
 
-    # synchronize the two recordings
-    try:
-        synchronize(
-            ARDUINO_FILE,
-            airpods_file,
-            output_file
-        )
+    def _check_arduino_alive(self):
+        if self._warned_arduino_exit or self.process is None:
+            return
+        if self.process.poll() is not None:
+            self._warned_arduino_exit = True
+            print(
+                f"WARNING: Arduino recording exited early (code {self.process.returncode}). "
+                "AirPods data is still being saved, but there will be no brace data. "
+                "Check the serial port and that the Arduino Serial Monitor is closed."
+            )
 
-        print(f"Combined recording saved: {output_file}")
+    def finalize(self):
+        """Stop the Arduino, then synchronize both recordings into data/combined/."""
+        if self.process is None:
+            print("No AirPods data was received, so no recording was started.")
+            return
 
-    except Exception as error:
-        print(f"Synchronization failed: {error}")
-        print("Original recordings were preserved.")
+        print("Finishing recording...")
+
+        # tell collect_data.py to stop collecting data
+        self.stop_file.touch()
+        try:
+            self.process.wait(timeout=STOP_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            # don't leave an orphaned process holding the serial port
+            self.process.kill()
+            self.process.wait()
+            print("Arduino recording did not stop in time and was killed.")
+            print(f"{self.imu_file} may be incomplete. Synchronization skipped.")
+            return
+        finally:
+            self.stop_file.unlink(missing_ok=True)
+
+        if self.process.returncode != 0:
+            print("Arduino recording ended with an error. Synchronization skipped.")
+            return
+
+        if not self.imu_file.exists() or not self.airpods_file.exists():
+            print("Missing Arduino or AirPods recording. Synchronization skipped.")
+            return
+
+        COMBINED_DIR.mkdir(parents=True, exist_ok=True)
+        try:
+            synchronize(self.imu_file, self.airpods_file, self.combined_file)
+        except Exception as error:
+            print(f"Synchronization failed: {error}")
+            print("Original recordings were preserved.")

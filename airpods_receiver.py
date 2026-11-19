@@ -32,13 +32,13 @@ from serial.tools import list_ports
 from recorder_controller import Recording
 
 POSTURES = [
-    "lift_squat", "lift_stoop",
+    "neck_roll", "neck_up_down",
     "seated_forward_lean", "seated_lean_left", "seated_lean_right",
     "seated_reclined", "seated_slouch", "seated_tech_neck",
     "seated_twist", "seated_upright",
     "sit_to_stand",
     "standing_slouch", "standing_tech_neck", "standing_upright",
-    "walking",
+    "neck_side_to_side",
 ]
 
 # participant_session_posture, e.g. P01_s1_seated_upright

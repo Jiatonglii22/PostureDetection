@@ -14,7 +14,9 @@ The Arduino sketch reads sensor measurements and streams them over USB serial. A
 - Two MPU-6050 accelerometer/gyroscope modules
 - Jumper wires and any required breadboard
 - USB data cable compatible with the XIAO
-- Mac computer
+- Mac/Windows computer
+- Airpods (Gen 3 or newer)
+- iPhone 
 
 ### Software
 
@@ -51,6 +53,9 @@ Keep the Arduino and Python programs as separate files.
 ML_posture_detection/
 ├── ML_posture_detection.ino
 ├── collect_data.py
+├── airpods_receiver.py
+├── recorder_controller.py
+├── sync_sensors.py
 └── posture_data.csv       # Generated after recording
 ```
 
@@ -90,10 +95,10 @@ python3 --version
 
 Python 3 should be installed and available in the terminal.
 
-### Install the required package
+### Install the required packages 
 
 ```bash
-python3 -m pip install pyserial
+python3 -m pip -r requirements.txt 
 ```
 
 The script uses Python's built-in `csv` and `time` modules, so no additional installation is needed for those modules.

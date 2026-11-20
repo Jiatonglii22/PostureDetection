@@ -10,7 +10,7 @@ seated_twist,seated,static,60,,Upper body rotated ~45 deg toward a second screen
 standing_upright,standing,static,60,,"Stand tall, weight even, arms relaxed.",Standing baseline
 standing_slouch,standing,static,60,,"Shoulders rounded, hips pushed forward (swayback), weight on heels.",Standing bad posture
 standing_tech_neck,standing,static,60,,"Stand and look down at phone held at waist height, scrolling.",Tech neck while standing; tests orientation-independence
-lift_squat,dynamic,repetitions,90,10,"Pick up a light box from the floor bending knees, back straight; put it back. 10 reps, pause ~2 s standing between reps.",Safe lifting technique
-lift_stoop,dynamic,repetitions,90,10,"Pick up the same box with straight legs, rounding the back; put it back. 10 reps, pause ~2 s between reps.",Unsafe lifting; lower sensor flexes strongly
 sit_to_stand,dynamic,repetitions,90,10,"Stand up from the chair and sit back down. 10 reps, pause ~2 s in each position.",Transitions; teaches model what is not a posture
-walking,dynamic,continuous,60,,Walk normally around the room / hallway.,Activity / null class
+neck_side_to_side,seated,static ,60,,"Sit in an upright position, move the head to look right, return to center, then look right, and repeat, pausing slightly between each movement ",Isolated neck movements; negative tech neck 
+neck_up_down,seated,static,60,,"Sit in an upright position, move the head to look up, return to center, then look down, and repeat, pausing slightly between each movement ",Isolated neck movements; negative tech neck 
+neck_roll,seated,static,80,,"Sit in an upright position, roll the head with full extension, alternate sides at 40 s ",Isolated neck movements; negative tech neck 

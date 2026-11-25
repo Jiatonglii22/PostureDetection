@@ -1,0 +1,2 @@
+participant_id,session_id,posture,start_date,recording_start_uptime_s,mcu_clock_offset_ms,sync_adjusted_round_trip_ms,sync_exchange_count,mcu_sample_count,headphone_sample_count
+"P07","s1","seated_tech_neck","2026-11-21T14:46:44Z",1009212.6729070834,1008988460.63375,220.35716664791107,8,1946,2978

@@ -1,0 +1,2 @@
+participant_id,session_id,posture,start_date,recording_start_uptime_s,mcu_clock_offset_ms,sync_adjusted_round_trip_ms,sync_exchange_count,mcu_sample_count,headphone_sample_count
+"P10","s1","seated_slouch","2026-11-21T18:49:55Z",1020016.0677023334,1019825888.7820625,235.78337490558624,8,1956,2974

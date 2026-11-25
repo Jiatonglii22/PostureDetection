@@ -1,0 +1,2 @@
+participant_id,session_id,posture,start_date,recording_start_uptime_s,mcu_clock_offset_ms,sync_adjusted_round_trip_ms,sync_exchange_count,mcu_sample_count,headphone_sample_count
+"P09","s1","neck_side_to_side","2026-11-21T17:55:17Z",1018818.7937987084,1017825215.6775835,265.3461664915085,8,1764,2996

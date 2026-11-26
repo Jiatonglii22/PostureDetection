@@ -83,7 +83,7 @@ Tech neck windows are still built here, but no model task uses them for training
 
 **File:** [05_baseline_model.py](../analysis/05_baseline_model.py)
 
-**What it does:** `seated_tech_neck` and `standing_tech_neck` are left out of every task. The recordings stay in `data/raw/`, and `results/tech_neck_behavior.csv` records what the model does with tech neck windows.
+**What it does:** `seated_tech_neck` and `standing_tech_neck` are left out of every task. The recordings stay in `data/raw_imu_brace_only/`, and `results/tech_neck_behavior.csv` records what the model does with tech neck windows.
 
 **Why:** tech neck happens mainly at the neck, and the sensors sit on the upper and lower back. The team expected this limit when designing the study, and the data supports it. With tech neck as a class, random forest identified it correctly about 0% of the time, and 60% of those windows were read as upright. Averaged per person, the calibrated upper-sensor `az` reading differs from upright by only about 0.15–0.33 g.
 

@@ -44,6 +44,8 @@ with serial.Serial(PORT, BAUD_RATE, timeout=2) as ser:
 
     start_time = time.time()
     rows_saved = 0
+    warned_no_data = False
+    last_error = None
 
     with open(OUTPUT_FILE, "w", newline="") as file:
         writer = csv.writer(file)
@@ -57,7 +59,23 @@ with serial.Serial(PORT, BAUD_RATE, timeout=2) as ser:
                     "utf-8", errors="ignore"
                 ).strip()
 
+                # the board is silent: wiring problem, sketch not running, or wrong port
+                if rows_saved == 0 and not warned_no_data and time.time() - start_time > 3:
+                    warned_no_data = True
+                    print(
+                        "WARNING: no samples from the XIAO after 3 s. Check the sensor "
+                        "wiring, press the reset button, or open Serial Monitor to see "
+                        "what the board is printing."
+                    )
+
                 if not line:
+                    continue
+
+                # show error messages from the sketch, e.g. a sensor not responding
+                if line.startswith("ERROR"):
+                    if line != last_error:
+                        print(f"XIAO: {line}")
+                        last_error = line
                     continue
 
                 values = line.split(",")

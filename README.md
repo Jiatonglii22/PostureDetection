@@ -14,7 +14,9 @@ The Arduino sketch reads sensor measurements and streams them over USB serial. A
 - Two MPU-6050 accelerometer/gyroscope modules
 - Jumper wires and any required breadboard
 - USB data cable compatible with the XIAO
-- Mac computer
+- Mac/Windows computer
+- Airpods (Gen 3 or newer)
+- iPhone 
 
 ### Software
 
@@ -51,6 +53,9 @@ Keep the Arduino and Python programs as separate files.
 ML_posture_detection/
 ├── ML_posture_detection.ino
 ├── collect_data.py
+├── airpods_receiver.py
+├── recorder_controller.py
+├── sync_sensors.py
 └── posture_data.csv       # Generated after recording
 ```
 
@@ -90,10 +95,10 @@ python3 --version
 
 Python 3 should be installed and available in the terminal.
 
-### Install the required package
+### Install the required packages 
 
 ```bash
-python3 -m pip install pyserial
+python3 -m pip -r requirements.txt 
 ```
 
 The script uses Python's built-in `csv` and `time` modules, so no additional installation is needed for those modules.
@@ -142,6 +147,42 @@ duration_seconds = 60
 Press `Ctrl+C` to stop recording early.
 
 The script prints progress updates and reports the number of saved samples when recording ends.
+
+### Recording with AirPods (head/neck)
+
+`airpods_receiver.py` receives AirPods head motion from the Sensor Logger app over Wi-Fi and starts the brace recording automatically. Run one receiver per recording, named `P{participant}_s{session}_{posture}`:
+
+```bash
+python airpods_receiver.py P01_s1_seated_upright
+```
+
+The XIAO's serial port is found automatically. Add `--port {port_num}` to choose one yourself.
+
+1. Make sure the phone and computer are on the same Wi-Fi. In Sensor Logger, turn on HTTP push to `http://{computer_ip}:8000/airpods` and enable Headphone motion.
+2. Start the receiver, then press **Start** in Sensor Logger. The first AirPods packet starts the Arduino recording.
+3. Press **Stop** on the phone, then `Ctrl+C` in the terminal. The receiver stops the Arduino and synchronizes the two recordings.
+
+All three files share the recording name:
+
+```text
+data/raw_imu/P01_s1_seated_upright.csv       brace IMUs
+data/raw_airpods/P01_s1_seated_upright.csv   AirPods
+data/combined/P01_s1_seated_upright.csv      synchronized
+```
+
+The receiver refuses names that already exist or postures it doesn't recognize. On Windows, allow Python through the firewall if the receiver never shows incoming packets.
+
+Recordings made before the AirPods (brace only) are kept separately in `data/raw_imu_brace_only/`.
+
+**Check the sync.** Start each recording with a quick forward bow (head and torso together), then run:
+
+```bash
+python analysis/sync_check.py P01_s1_seated_upright
+```
+
+It saves `results/sync_check/P01_s1_seated_upright.png`, showing the rotation speed of all three sensors on one clock. The bow should spike at the same moment in every panel.
+
+**Analysis.** The scripts in `analysis/` read `data/combined/` by default and use the AirPods columns as extra features. Add `--source brace_only` to `01_data_inspection.py`, `02_preprocessing_data.py` and `03_eda.py` to rerun the older brace-only recordings.
 
 ## 9. Output Data
 

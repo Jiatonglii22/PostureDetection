@@ -72,8 +72,15 @@ void setup() {
   bool lowerOK = initMPU(LOWER_ADDR);
 
   if (!upperOK || !lowerOK) {
-    Serial.println("ERROR: Check MPU addresses and wiring.");
-    while (true) delay(1000);
+    // Repeat the message: a single print at boot is lost if nothing is
+    // listening on USB yet, and the board would look silent.
+    while (true) {
+      Serial.print("ERROR: MPU not responding -");
+      if (!upperOK) Serial.print(" upper (0x68)");
+      if (!lowerOK) Serial.print(" lower (0x69)");
+      Serial.println(". Check wiring, then press reset.");
+      delay(1000);
+    }
   }
 
   Serial.println(

@@ -27,7 +27,9 @@ raw_dir = SOURCES[args.source]
 postures = [
     "seated_upright",
     "seated_slouch",
-    "seated_forward_lean"
+    "seated_forward_lean", 
+    "seated_tech_neck", 
+    "neck_up_down"
 ]
 
 axes_names = ["x", "y", "z"]

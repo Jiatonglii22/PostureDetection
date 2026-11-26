@@ -66,6 +66,11 @@ for file in sorted(RAW_DIR.glob("*.csv")):
         if len(timestamps) > 1 else np.nan
     )
 
+    effective_sampling_hz = (
+        (len(timestamps) - 1) / duration
+        if duration > 0 else np.nan
+    )
+
     # Timestamp quality
     duplicate_timestamps = timestamps.duplicated().sum()
     nonpositive_intervals = (dt <= 0).sum()
@@ -90,6 +95,7 @@ for file in sorted(RAW_DIR.glob("*.csv")):
         "median_interval_ms": median_dt,
         "mean_interval_ms": mean_dt,
         "sampling_hz": sampling_hz,
+        "effective_sampling_hz": effective_sampling_hz, 
         "missing_sensor_pct": missing_pct,
         "duplicate_timestamps": duplicate_timestamps,
         "nonpositive_intervals": nonpositive_intervals,

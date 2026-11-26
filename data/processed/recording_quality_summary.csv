@@ -20,13 +20,11 @@ P01_s2_seated_lean_left,P01,s2,seated_lean_left,P01_s2_seated_lean_left.csv,3001
 P01_s2_seated_lean_right,P01,s2,seated_lean_right,P01_s2_seated_lean_right.csv,3001,3001,0,False,20.0,50.0,60.0,0,0.0
 P01_s2_seated_reclined,P01,s2,seated_reclined,P01_s2_seated_reclined.csv,3001,3001,0,True,20.0,50.0,60.0,0,0.0
 P01_s2_seated_slouch,P01,s2,seated_slouch,P01_s2_seated_slouch.csv,3001,3001,0,True,20.0,50.0,60.0,0,0.0
-P01_s2_seated_tech_neck,P01,s2,seated_tech_neck,P01_s2_seated_tech_neck.csv,3000,3000,0,True,20.0,50.0,59.98,0,0.0
 P01_s2_seated_twist,P01,s2,seated_twist,P01_s2_seated_twist.csv,3001,3001,0,True,20.0,50.0,60.0,0,0.0
 P01_s2_seated_upright,P01,s2,seated_upright,P01_s2_seated_upright.csv,3001,3001,0,False,20.0,50.0,60.0,0,0.0
 P01_s2_sit_to_stand,P01,s2,sit_to_stand,P01_s2_sit_to_stand.csv,4501,4501,0,True,20.0,50.0,90.0,0,0.0
 P01_s2_standing_slouch,P01,s2,standing_slouch,P01_s2_standing_slouch.csv,3001,3001,0,True,20.0,50.0,60.0,0,0.0
-P01_s2_standing_tech_neck,P01,s2,standing_tech_neck,P01_s2_standing_tech_neck.csv,3001,3001,0,True,20.0,50.0,60.0,0,0.0
-P01_s2_standing_upright,P01,s2,standing_upright,P01_s2_standing_upright.csv,3000,3000,0,True,20.0,50.0,59.98,0,0.0
+P01_s2_standing_upright,P01,s2,standing_upright,P01_s2_standing_upright.csv,3001,3001,0,True,20.0,50.0,60.0,0,0.0
 P01_s2_walking,P01,s2,walking,P01_s2_walking.csv,3001,3001,0,True,20.0,50.0,60.0,0,0.0
 P02_s1_lift_squat,P02,s1,lift_squat,P02_s1_lift_squat.csv,4501,4501,0,False,20.0,50.0,90.0,0,0.0
 P02_s1_lift_stoop,P02,s1,lift_stoop,P02_s1_lift_stoop.csv,4501,4501,0,False,20.0,50.0,90.0,0,0.0

@@ -6,6 +6,7 @@ numpy
 # Visualization
 matplotlib
 seaborn
+streamlit
 
 # Signal processing
 scipy

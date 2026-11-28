@@ -6,7 +6,12 @@ Output: results/baseline_metrics.csv       (mean per model, task and calibration
         results/baseline_fold_metrics.csv  (per model, held-out person and seed)
         results/model_comparison.png       (accuracy of every model on every task)
         results/confusion_*.png            (reference model, calibrated)
-        results/tech_neck_behavior.csv     (what the model calls tech neck)
+        results/tech_neck_behavior.csv     (what the 3-posture model calls tech neck)
+
+Every participant has one session, so calibration uses the first 10 seconds
+of the same session's seated_upright recording. Those 10 seconds are never
+tested on, under either calibration setting, so both settings score exactly
+the same windows.
 
 Rationale: docs/baseline_pipeline.md
 """
@@ -37,7 +42,6 @@ RESULTS_DIR = ROOT / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 SEEDS = [0, 1, 2, 3, 4]
-OTHER_SESSION = {"s1": "s2", "s2": "s1"}
 HEATMAP_COLORS = LinearSegmentedColormap.from_list(
     "share_of_row", ["#eef5fd", "#86b6ef", "#256abf", "#0d366b"]
 )
@@ -96,7 +100,8 @@ REFERENCE_MODEL = "random_forest"
 
 
 def activity_label(posture):
-    if posture.startswith("seated"):
+    # The neck movements are done sitting upright, so they count as seated
+    if posture.startswith(("seated", "neck")):
         return "seated"
     if posture.startswith("standing"):
         return "standing"
@@ -104,16 +109,18 @@ def activity_label(posture):
 
 
 # Each task maps posture labels to the classes it predicts. Postures missing
-# from a mapping are left out of that task. Tech neck is out of scope, so
-# seated_tech_neck and standing_tech_neck appear in none of them.
+# from a mapping are left out of that task. Tech neck appears only in
+# seated_4_with_tech_neck: the other tasks keep the definitions used before
+# the AirPods were added, so their results stay comparable.
 SEATED_POSTURES = [
     "seated_upright", "seated_slouch", "seated_forward_lean",
     "seated_reclined", "seated_lean_left", "seated_lean_right", "seated_twist",
 ]
+NECK_MOVEMENTS = ["neck_side_to_side", "neck_up_down", "neck_roll"]
 ALL_POSTURES = SEATED_POSTURES + [
-    "standing_upright", "standing_slouch",
-    "lift_squat", "lift_stoop", "sit_to_stand", "walking",
-]
+    "standing_upright", "standing_slouch", "sit_to_stand",
+] + NECK_MOVEMENTS
+assert len(ALL_POSTURES) == 13
 
 UPRIGHT_SLOUCH_LEAN = {
     "seated_upright": "upright",
@@ -127,16 +134,26 @@ TASKS = {
         "seated_slouch": "slouch",
     },
     "seated_3_postures": UPRIGHT_SLOUCH_LEAN,
+    # New with the AirPods: tech neck is mainly a head posture
+    "seated_4_with_tech_neck": {**UPRIGHT_SLOUCH_LEAN, "seated_tech_neck": "tech neck"},
     "seated_7_postures": {p: p.replace("seated_", "") for p in SEATED_POSTURES},
     "activity": {p: activity_label(p) for p in ALL_POSTURES},
     "all_13_labels": {p: p for p in ALL_POSTURES},
 }
 
 # Tasks that get a confusion matrix figure.
-FIGURE_TASKS = ["upright_vs_slouch", "seated_3_postures"]
+FIGURE_TASKS = ["upright_vs_slouch", "seated_3_postures", "seated_4_with_tech_neck"]
 
 windows = pd.read_csv(PROCESSED_DIR / "window_features.csv")
 baselines = pd.read_csv(PROCESSED_DIR / "session_baselines.csv")
+
+# The calibration baseline comes from the first seconds of seated_upright.
+# Testing on those windows would compare them with themselves, so they are
+# removed before anything else.
+baseline_windows = windows["overlaps_baseline"].astype(bool)
+print(f"Windows: {len(windows):,}, of which {int(baseline_windows.sum())} overlap a "
+      "calibration baseline and are left out")
+windows = windows[~baseline_windows].reset_index(drop=True)
 
 # Features are whatever 04_extract_features.py produced: brace only, or brace + AirPods
 MEAN_COLUMNS = [c for c in windows.columns if c.startswith("mean_")]
@@ -146,7 +163,7 @@ print(f"Features per window: {len(FEATURE_COLUMNS)} "
       f"({'brace + AirPods' if any('airpods' in c for c in FEATURE_COLUMNS) else 'brace only'})")
 
 # The evaluation holds out one person at a time, and calibration uses the
-# upright recording from each person's other session. Check both are possible
+# start of each session's seated_upright recording. Check both are possible
 # before training anything.
 participants = sorted(windows["participant"].unique())
 if len(participants) < 2:
@@ -157,32 +174,32 @@ if len(participants) < 2:
 available_baselines = (
     set(zip(baselines["participant"], baselines["session"])) if not baselines.empty else set()
 )
-missing_baselines = []
-for person, session in windows[["participant", "session"]].drop_duplicates().itertuples(index=False):
-    needed = (person, OTHER_SESSION.get(session, "?"))
-    if needed not in available_baselines:
-        missing_baselines.append(f"{needed[0]}_{needed[1]}_seated_upright")
-missing_baselines = sorted(set(missing_baselines))
+missing_baselines = sorted(
+    f"{person}_{session}_seated_upright"
+    for person, session in windows[["participant", "session"]].drop_duplicates().itertuples(index=False)
+    if (person, session) not in available_baselines
+)
 if missing_baselines:
     raise SystemExit(
-        "Calibration needs these seated upright recordings (s1 and s2 for every "
-        "participant):\n  " + "\n  ".join(missing_baselines)
+        "Calibration needs a seated upright recording in every session:\n  "
+        + "\n  ".join(missing_baselines)
     )
 
 
 def calibrated_features(data):
-    """Subtract the upright baseline from the same person's *other* session.
+    """Subtract the session's upright baseline from the mean features.
 
-    Using the other session means no window is calibrated with samples from
-    its own recording, which would inflate the upright class. It is stricter
-    than live use, where calibration and prediction share one wearing.
+    The baseline is the first 10 seconds of seated_upright in the same
+    session, as a live system would ask the wearer to sit upright at startup.
+    Those windows are already removed from testing, but the rest of the
+    upright recording is the same continuous hold, so calibrated upright
+    scores are optimistic. The uncalibrated results have no such advantage.
     """
-    keys = data[["participant", "session"]].copy()
-    keys["session"] = keys["session"].map(OTHER_SESSION)
+    keys = data[["participant", "session"]]
     matched = keys.merge(baselines, on=["participant", "session"], how="left")
 
     if matched[MEAN_COLUMNS].isna().any().any():
-        raise ValueError("A window has no baseline from its other session")
+        raise ValueError("A window has no upright baseline from its session")
 
     features = data[FEATURE_COLUMNS].to_numpy(copy=True)
     features[:, : len(MEAN_COLUMNS)] -= matched[MEAN_COLUMNS].to_numpy()
@@ -298,7 +315,7 @@ def save_comparison_figure(summary, path):
     """Mean accuracy for every model and task, one panel per calibration."""
     task_names = [t.replace("_", " ") for t in TASKS]
     model_names = [m.replace("_", " ") for m in MODELS]
-    panels = [("none", "No calibration"), ("other_session", "Calibrated")]
+    panels = [("none", "No calibration"), ("upright_baseline", "Calibrated")]
 
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), facecolor="#fcfcfb")
 
@@ -325,7 +342,7 @@ def save_comparison_figure(summary, path):
 
 CALIBRATIONS = {
     "none": windows[FEATURE_COLUMNS].to_numpy(),
-    "other_session": calibrated_features(windows),
+    "upright_baseline": calibrated_features(windows),
 }
 
 fold_rows = []
@@ -350,7 +367,7 @@ for model_name, (build_model, seeds) in MODELS.items():
 
             if (
                 model_name == REFERENCE_MODEL
-                and calibration == "other_session"
+                and calibration == "upright_baseline"
                 and task in FIGURE_TASKS
             ):
                 save_confusion_figure(
@@ -390,7 +407,7 @@ save_comparison_figure(summary, RESULTS_DIR / "model_comparison.png")
 
 behavior = tech_neck_behavior(
     MODELS[REFERENCE_MODEL][0],
-    CALIBRATIONS["other_session"],
+    CALIBRATIONS["upright_baseline"],
     windows,
     TASKS["seated_3_postures"],
 )

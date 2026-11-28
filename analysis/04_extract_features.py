@@ -7,6 +7,14 @@ Output: data/processed/window_features.csv
 Uses every sensor column 02_preprocessing_data.py kept: the brace IMUs, plus
 the AirPods head motion when the data came from data/combined.
 
+Windows are cut by time, not by sample count. The USB recordings (P01-P06)
+arrive every 20 ms, but the Bluetooth recordings (P07 onward) lose about 40%
+of brace samples, so their intervals mix 20, 40, 60 ms and longer. A window
+is the samples whose time falls in [start, start + 2 s). Mean and standard
+deviation are computed from the samples actually received, with no
+interpolation: interpolating would smooth the Bluetooth recordings and
+lower their standard deviation compared with the USB ones.
+
 Rationale: docs/baseline_pipeline.md
 """
 
@@ -15,18 +23,18 @@ from pathlib import Path
 import pandas as pd
 
 from data_sources import AIRPODS_COLUMNS, BRACE_COLUMNS
+from features import BASELINE_SECONDS, MAX_GAP_MS, WINDOW_MS, WINDOW_SECONDS, summarize_window
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_DIR = ROOT / "data" / "processed"
 
-SAMPLING_HZ = 50
-WINDOW_SECONDS = 2
-WINDOW_SAMPLES = SAMPLING_HZ * WINDOW_SECONDS
-BASELINE_SECONDS = 10
-BASELINE_SAMPLES = SAMPLING_HZ * BASELINE_SECONDS
-BASELINE_POSTURE = "seated_upright"
+# Window rules (length, minimum samples, longest gap) live in features.py,
+# shared with the live predictor.
 
-EXPECTED_INTERVAL_MS = 1000 / SAMPLING_HZ
+# Calibration baseline: the first BASELINE_SECONDS of each session's
+# seated_upright recording. Windows overlapping this period are flagged so
+# 05 can leave them out of testing.
+BASELINE_POSTURE = "seated_upright"
 
 METADATA_COLUMNS = ["recording_id", "participant", "session", "posture"]
 
@@ -39,56 +47,63 @@ STD_COLUMNS = [f"std_{col}" for col in SENSOR_COLUMNS]
 
 
 def extract_windows(recording):
-    """Return one row of mean and std features per complete window.
-
-    Windows never cross a gap in the timestamps, so every window really is
-    2 seconds of consecutive samples. In combined recordings a gap appears
-    where a brace sample had no AirPods sample to pair with.
-    """
-    values = recording[SENSOR_COLUMNS].to_numpy()
+    """Return one row of mean and std features per complete window, plus a
+    count of windows dropped for too few samples or a long gap."""
     metadata = recording[METADATA_COLUMNS].iloc[0].to_dict()
-    sample_index = recording["sample_index"].to_numpy()
+    is_baseline_recording = metadata["posture"] == BASELINE_POSTURE
 
-    # Split the recording into runs of consecutive 20 ms samples
-    gap = recording["timestamp_ms"].diff().fillna(EXPECTED_INTERVAL_MS) != EXPECTED_INTERVAL_MS
-    run_ids = gap.cumsum().to_numpy()
+    time_ms = recording["timestamp_ms"].to_numpy(dtype=float)
+    time_ms = time_ms - time_ms[0]
+    values = recording[SENSOR_COLUMNS].to_numpy(dtype=float)
+
+    window_index = (time_ms // WINDOW_MS).astype(int)
+    # The last window is usually cut short by the end of the recording
+    last_full = int(time_ms[-1] // WINDOW_MS) - 1
 
     rows = []
-    for run in pd.unique(run_ids):
-        # rows are sorted, so each run is one consecutive block
-        run_positions = (run_ids == run).nonzero()[0]
-        run_start, run_end = run_positions[0], run_positions[-1] + 1
+    dropped = 0
+    for index in range(last_full + 1):
+        in_window = window_index == index
+        summary = summarize_window(
+            time_ms[in_window], values[in_window],
+            index * WINDOW_MS, (index + 1) * WINDOW_MS,
+        )
+        if summary is None:
+            dropped += 1
+            continue
+        means, stds = summary
 
-        # Non-overlapping, so no two windows share samples.
-        # A partial window at the end of a run is dropped.
-        for start in range(run_start, run_end - WINDOW_SAMPLES + 1, WINDOW_SAMPLES):
-            window = values[start:start + WINDOW_SAMPLES]
-            row = dict(metadata, window_start_sample=int(sample_index[start]))
-            row.update(zip(MEAN_COLUMNS, window.mean(axis=0)))
-            row.update(zip(STD_COLUMNS, window.std(axis=0)))
-            rows.append(row)
+        start_s = index * WINDOW_SECONDS
+        row = dict(
+            metadata,
+            window_start_s=start_s,
+            n_samples=int(in_window.sum()),
+            overlaps_baseline=bool(is_baseline_recording and start_s < BASELINE_SECONDS),
+        )
+        row.update(zip(MEAN_COLUMNS, means))
+        row.update(zip(STD_COLUMNS, stds))
+        rows.append(row)
 
-    return rows
+    return rows, dropped
 
-
-# Report timing gaps rather than silently windowing across them
-intervals = combined.groupby("recording_id")["timestamp_ms"].diff().dropna()
-gap_count = int((intervals != EXPECTED_INTERVAL_MS).sum())
-if gap_count:
-    print(f"Timestamp gaps found: {gap_count} (windows are not allowed to cross them)")
 
 window_rows = []
 baseline_rows = []
+dropped_total = 0
 
 for recording_id, recording in combined.groupby("recording_id", sort=True):
-    recording = recording.sort_values("sample_index")
-    window_rows.extend(extract_windows(recording))
+    recording = recording.sort_values("timestamp_ms")
+    rows, dropped = extract_windows(recording)
+    window_rows.extend(rows)
+    dropped_total += dropped
 
     if recording["posture"].iloc[0] == BASELINE_POSTURE:
-        first_seconds = recording[SENSOR_COLUMNS].iloc[:BASELINE_SAMPLES]
+        elapsed_s = (recording["timestamp_ms"] - recording["timestamp_ms"].iloc[0]) / 1000
+        first_seconds = recording.loc[elapsed_s < BASELINE_SECONDS, SENSOR_COLUMNS]
         baseline = first_seconds.mean().add_prefix("mean_").to_dict()
         baseline["participant"] = recording["participant"].iloc[0]
         baseline["session"] = recording["session"].iloc[0]
+        baseline["baseline_samples"] = len(first_seconds)
         baseline_rows.append(baseline)
 
 windows = pd.DataFrame(window_rows)
@@ -102,10 +117,17 @@ if windows.empty:
 windows.to_csv(PROCESSED_DIR / "window_features.csv", index=False)
 baselines.to_csv(PROCESSED_DIR / "session_baselines.csv", index=False)
 
-print(f"Windows: {len(windows):,} from {windows['recording_id'].nunique()} recordings")
+print(f"Windows: {len(windows):,} from {windows['recording_id'].nunique()} recordings "
+      f"({dropped_total} dropped for too few samples or a gap over {MAX_GAP_MS} ms)")
 print(f"Sensor columns: {len(SENSOR_COLUMNS)} "
       f"({'brace + AirPods' if len(SENSOR_COLUMNS) > len(BRACE_COLUMNS) else 'brace only'})")
 print(f"Window length: {WINDOW_SECONDS} s, features per window: "
       f"{len(MEAN_COLUMNS) + len(STD_COLUMNS)}")
 print(f"Session baselines: {len(baselines)}")
+print("\nWindows per participant (samples per window, median):")
+print(
+    windows.groupby("participant")
+    .agg(windows=("recording_id", "size"), samples_per_window=("n_samples", "median"))
+    .to_string()
+)
 print(f"Saved to {PROCESSED_DIR}")

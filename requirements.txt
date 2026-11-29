@@ -13,6 +13,11 @@ scipy
 
 # Machine learning
 scikit-learn
+joblib
+
+# Live app (live_detection/): receiver for the phone's samples
+fastapi
+uvicorn
 
 # Notebook support (optional)
 jupyter

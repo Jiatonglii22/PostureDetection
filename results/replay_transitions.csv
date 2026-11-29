@@ -1,0 +1,988 @@
+time_ms,direction,back_moved,accepted,participant,segment,posture,model
+178994.48866678122,1,False,False,P07,3,neck_roll,6 other Bluetooth
+182474.18362776935,1,False,False,P07,3,neck_roll,6 other Bluetooth
+187274.17583485786,1,False,False,P07,3,neck_roll,6 other Bluetooth
+192514.13958544564,1,False,False,P07,3,neck_roll,6 other Bluetooth
+198214.07112853322,1,False,False,P07,3,neck_roll,6 other Bluetooth
+203433.98466731142,1,False,False,P07,3,neck_roll,6 other Bluetooth
+209233.92171065044,1,False,False,P07,3,neck_roll,6 other Bluetooth
+215813.82129273098,1,False,False,P07,3,neck_roll,6 other Bluetooth
+221773.75779465493,1,False,False,P07,3,neck_roll,6 other Bluetooth
+226833.59625017457,1,False,False,P07,3,neck_roll,6 other Bluetooth
+232153.50758472178,1,False,False,P07,3,neck_roll,6 other Bluetooth
+238043.2421045946,1,False,False,P07,4,seated_slouch,6 other Bluetooth
+416443.56046244595,1,True,True,P07,7,stand_up,6 other Bluetooth
+478393.46162592806,-1,True,True,P07,9,sit_down,6 other Bluetooth
+480233.46162762307,1,True,False,P07,10,seated_forward_lean,6 other Bluetooth
+540207.6682283264,1,True,True,P07,11,stand_up,6 other Bluetooth
+602630.5260016862,-1,True,True,P07,13,sit_down,6 other Bluetooth
+604310.4649992753,1,True,False,P07,14,neck_up_down,6 other Bluetooth
+783028.0260004858,1,True,True,P07,17,stand_up,6 other Bluetooth
+846157.9602925647,-1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+847097.9602934401,1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+848637.9602948744,1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+851277.8924592147,-1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+854017.8621241665,1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+856877.86212683,-1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+859457.8011252759,1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+862557.7213325612,-1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+865077.7213349082,1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+868257.7213378698,-1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+870457.683832299,1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+873517.6838351488,-1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+875677.5903334217,1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+878757.5504576396,-1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+880937.5504596699,1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+884277.5504627805,-1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+886877.518082534,1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+890557.4429572169,-1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+893417.4429598805,1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+896637.4429628793,-1,True,True,P07,19,sit_to_stand,6 other Bluetooth
+899157.3983741999,1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+902237.3983770683,-1,True,False,P07,19,sit_to_stand,6 other Bluetooth
+178994.48866678122,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+182474.18362776935,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+187274.17583485786,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+192514.13958544564,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+198214.07112853322,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+203433.98466731142,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+209233.92171065044,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+215813.82129273098,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+221773.75779465493,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+226833.59625017457,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+232153.50758472178,1,False,False,P07,3,neck_roll,"6 other Bluetooth, no transition tracking"
+238043.2421045946,1,False,False,P07,4,seated_slouch,"6 other Bluetooth, no transition tracking"
+416443.56046244595,1,True,True,P07,7,stand_up,"6 other Bluetooth, no transition tracking"
+478393.46162592806,-1,True,True,P07,9,sit_down,"6 other Bluetooth, no transition tracking"
+480233.46162762307,1,True,False,P07,10,seated_forward_lean,"6 other Bluetooth, no transition tracking"
+540207.6682283264,1,True,True,P07,11,stand_up,"6 other Bluetooth, no transition tracking"
+602630.5260016862,-1,True,True,P07,13,sit_down,"6 other Bluetooth, no transition tracking"
+604310.4649992753,1,True,False,P07,14,neck_up_down,"6 other Bluetooth, no transition tracking"
+783028.0260004858,1,True,True,P07,17,stand_up,"6 other Bluetooth, no transition tracking"
+846157.9602925647,-1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+847097.9602934401,1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+848637.9602948744,1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+851277.8924592147,-1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+854017.8621241665,1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+856877.86212683,-1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+859457.8011252759,1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+862557.7213325612,-1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+865077.7213349082,1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+868257.7213378698,-1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+870457.683832299,1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+873517.6838351488,-1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+875677.5903334217,1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+878757.5504576396,-1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+880937.5504596699,1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+884277.5504627805,-1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+886877.518082534,1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+890557.4429572169,-1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+893417.4429598805,1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+896637.4429628793,-1,True,True,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+899157.3983741999,1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+902237.3983770683,-1,True,False,P07,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+178994.48866678122,1,False,False,P07,3,neck_roll,all 12 others
+182474.18362776935,1,False,False,P07,3,neck_roll,all 12 others
+187274.17583485786,1,False,False,P07,3,neck_roll,all 12 others
+192514.13958544564,1,False,False,P07,3,neck_roll,all 12 others
+198214.07112853322,1,False,False,P07,3,neck_roll,all 12 others
+203433.98466731142,1,False,False,P07,3,neck_roll,all 12 others
+209233.92171065044,1,False,False,P07,3,neck_roll,all 12 others
+215813.82129273098,1,False,False,P07,3,neck_roll,all 12 others
+221773.75779465493,1,False,False,P07,3,neck_roll,all 12 others
+226833.59625017457,1,False,False,P07,3,neck_roll,all 12 others
+232153.50758472178,1,False,False,P07,3,neck_roll,all 12 others
+238043.2421045946,1,False,False,P07,4,seated_slouch,all 12 others
+416443.56046244595,1,True,True,P07,7,stand_up,all 12 others
+478393.46162592806,-1,True,True,P07,9,sit_down,all 12 others
+480233.46162762307,1,True,False,P07,10,seated_forward_lean,all 12 others
+540207.6682283264,1,True,True,P07,11,stand_up,all 12 others
+602630.5260016862,-1,True,True,P07,13,sit_down,all 12 others
+604310.4649992753,1,True,False,P07,14,neck_up_down,all 12 others
+783028.0260004858,1,True,True,P07,17,stand_up,all 12 others
+846157.9602925647,-1,True,True,P07,19,sit_to_stand,all 12 others
+847097.9602934401,1,True,False,P07,19,sit_to_stand,all 12 others
+848637.9602948744,1,True,False,P07,19,sit_to_stand,all 12 others
+851277.8924592147,-1,True,False,P07,19,sit_to_stand,all 12 others
+854017.8621241665,1,True,True,P07,19,sit_to_stand,all 12 others
+856877.86212683,-1,True,False,P07,19,sit_to_stand,all 12 others
+859457.8011252759,1,True,False,P07,19,sit_to_stand,all 12 others
+862557.7213325612,-1,True,True,P07,19,sit_to_stand,all 12 others
+865077.7213349082,1,True,False,P07,19,sit_to_stand,all 12 others
+868257.7213378698,-1,True,False,P07,19,sit_to_stand,all 12 others
+870457.683832299,1,True,True,P07,19,sit_to_stand,all 12 others
+873517.6838351488,-1,True,True,P07,19,sit_to_stand,all 12 others
+875677.5903334217,1,True,False,P07,19,sit_to_stand,all 12 others
+878757.5504576396,-1,True,False,P07,19,sit_to_stand,all 12 others
+880937.5504596699,1,True,True,P07,19,sit_to_stand,all 12 others
+884277.5504627805,-1,True,True,P07,19,sit_to_stand,all 12 others
+886877.518082534,1,True,False,P07,19,sit_to_stand,all 12 others
+890557.4429572169,-1,True,False,P07,19,sit_to_stand,all 12 others
+893417.4429598805,1,True,True,P07,19,sit_to_stand,all 12 others
+896637.4429628793,-1,True,True,P07,19,sit_to_stand,all 12 others
+899157.3983741999,1,True,False,P07,19,sit_to_stand,all 12 others
+902237.3983770683,-1,True,False,P07,19,sit_to_stand,all 12 others
+60446.205854860134,1,True,True,P08,1,stand_up,6 other Bluetooth
+74226.20365822874,-1,False,False,P08,2,standing_slouch,6 other Bluetooth
+122232.04491958953,-1,True,True,P08,3,sit_down,6 other Bluetooth
+123372.04492063262,1,True,False,P08,4,neck_roll,6 other Bluetooth
+125570.9143787995,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+130530.91438341886,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+135890.91438841075,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+140570.91439276934,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+146070.9143978916,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+148290.91439995915,1,False,False,P08,4,neck_roll,6 other Bluetooth
+151410.91440286487,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+152990.91440433636,1,False,False,P08,4,neck_roll,6 other Bluetooth
+154870.91440608725,1,False,False,P08,4,neck_roll,6 other Bluetooth
+156510.91440761462,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+159090.91441001743,1,False,False,P08,4,neck_roll,6 other Bluetooth
+161190.9144119732,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+163550.91441417113,1,False,False,P08,4,neck_roll,6 other Bluetooth
+166090.9144165367,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+167850.91441817582,1,False,False,P08,4,neck_roll,6 other Bluetooth
+170450.91442059726,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+172290.9144223109,1,False,False,P08,4,neck_roll,6 other Bluetooth
+175550.914425347,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+179930.9144294262,-1,False,False,P08,4,neck_roll,6 other Bluetooth
+182473.79633723944,1,False,False,P08,5,seated_forward_lean,6 other Bluetooth
+419752.4467749102,1,True,True,P08,9,stand_up,6 other Bluetooth
+424650.8411541907,-1,False,False,P08,10,standing_tech_neck,6 other Bluetooth
+481125.97481835354,-1,True,True,P08,11,sit_down,6 other Bluetooth
+481925.97481908,1,True,False,P08,12,seated_reclined,6 other Bluetooth
+541750.7569654183,1,True,True,P08,13,stand_up,6 other Bluetooth
+542490.7569660889,-1,True,False,P08,14,standing_upright,6 other Bluetooth
+602604.9058419755,-1,True,True,P08,15,sit_down,6 other Bluetooth
+604104.1230925741,1,True,False,P08,16,seated_lean_right,6 other Bluetooth
+663370.0778429806,1,False,False,P08,17,seated_twist,6 other Bluetooth
+771820.8008860666,-1,False,False,P08,18,neck_up_down,6 other Bluetooth
+841660.462946577,1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+844000.4629487563,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+844640.4629493523,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+845440.4629500974,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+847660.4629521649,-1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+849160.4629535619,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+850900.4629551824,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+852280.4629564676,1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+854060.4629581254,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+855460.4629594292,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+857620.4629614409,-1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+858960.4629626889,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+860780.4629643839,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+862240.4629657436,1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+863940.4629673269,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+865400.4629686866,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+867340.4629704934,-1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+868880.4629719276,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+870820.4629737344,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+872380.4629751872,1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+874200.4629768822,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+875740.4629783165,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+877640.462980086,-1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+879040.4629813898,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+880920.4629831407,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+882320.4629844446,1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+884360.4629863445,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+885780.462987667,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+887820.4629895668,-1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+889240.4629908893,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+891180.4629926961,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+892660.4629940744,1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+894740.4629960116,-1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+896240.4629974086,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+898160.4629991967,-1,True,True,P08,20,sit_to_stand,6 other Bluetooth
+899720.4630006496,1,True,False,P08,20,sit_to_stand,6 other Bluetooth
+60446.205854860134,1,True,True,P08,1,stand_up,"6 other Bluetooth, no transition tracking"
+74226.20365822874,-1,False,False,P08,2,standing_slouch,"6 other Bluetooth, no transition tracking"
+122232.04491958953,-1,True,True,P08,3,sit_down,"6 other Bluetooth, no transition tracking"
+123372.04492063262,1,True,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+125570.9143787995,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+130530.91438341886,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+135890.91438841075,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+140570.91439276934,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+146070.9143978916,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+148290.91439995915,1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+151410.91440286487,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+152990.91440433636,1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+154870.91440608725,1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+156510.91440761462,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+159090.91441001743,1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+161190.9144119732,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+163550.91441417113,1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+166090.9144165367,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+167850.91441817582,1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+170450.91442059726,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+172290.9144223109,1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+175550.914425347,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+179930.9144294262,-1,False,False,P08,4,neck_roll,"6 other Bluetooth, no transition tracking"
+182473.79633723944,1,False,False,P08,5,seated_forward_lean,"6 other Bluetooth, no transition tracking"
+419752.4467749102,1,True,True,P08,9,stand_up,"6 other Bluetooth, no transition tracking"
+424650.8411541907,-1,False,False,P08,10,standing_tech_neck,"6 other Bluetooth, no transition tracking"
+481125.97481835354,-1,True,True,P08,11,sit_down,"6 other Bluetooth, no transition tracking"
+481925.97481908,1,True,False,P08,12,seated_reclined,"6 other Bluetooth, no transition tracking"
+541750.7569654183,1,True,True,P08,13,stand_up,"6 other Bluetooth, no transition tracking"
+542490.7569660889,-1,True,False,P08,14,standing_upright,"6 other Bluetooth, no transition tracking"
+602604.9058419755,-1,True,True,P08,15,sit_down,"6 other Bluetooth, no transition tracking"
+604104.1230925741,1,True,False,P08,16,seated_lean_right,"6 other Bluetooth, no transition tracking"
+663370.0778429806,1,False,False,P08,17,seated_twist,"6 other Bluetooth, no transition tracking"
+771820.8008860666,-1,False,False,P08,18,neck_up_down,"6 other Bluetooth, no transition tracking"
+841660.462946577,1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+844000.4629487563,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+844640.4629493523,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+845440.4629500974,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+847660.4629521649,-1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+849160.4629535619,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+850900.4629551824,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+852280.4629564676,1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+854060.4629581254,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+855460.4629594292,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+857620.4629614409,-1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+858960.4629626889,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+860780.4629643839,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+862240.4629657436,1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+863940.4629673269,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+865400.4629686866,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+867340.4629704934,-1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+868880.4629719276,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+870820.4629737344,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+872380.4629751872,1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+874200.4629768822,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+875740.4629783165,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+877640.462980086,-1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+879040.4629813898,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+880920.4629831407,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+882320.4629844446,1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+884360.4629863445,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+885780.462987667,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+887820.4629895668,-1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+889240.4629908893,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+891180.4629926961,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+892660.4629940744,1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+894740.4629960116,-1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+896240.4629974086,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+898160.4629991967,-1,True,True,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+899720.4630006496,1,True,False,P08,20,sit_to_stand,"6 other Bluetooth, no transition tracking"
+60446.205854860134,1,True,True,P08,1,stand_up,all 12 others
+74226.20365822874,-1,False,False,P08,2,standing_slouch,all 12 others
+122232.04491958953,-1,True,True,P08,3,sit_down,all 12 others
+123372.04492063262,1,True,False,P08,4,neck_roll,all 12 others
+125570.9143787995,-1,False,False,P08,4,neck_roll,all 12 others
+130530.91438341886,-1,False,False,P08,4,neck_roll,all 12 others
+135890.91438841075,-1,False,False,P08,4,neck_roll,all 12 others
+140570.91439276934,-1,False,False,P08,4,neck_roll,all 12 others
+146070.9143978916,-1,False,False,P08,4,neck_roll,all 12 others
+148290.91439995915,1,False,False,P08,4,neck_roll,all 12 others
+151410.91440286487,-1,False,False,P08,4,neck_roll,all 12 others
+152990.91440433636,1,False,False,P08,4,neck_roll,all 12 others
+154870.91440608725,1,False,False,P08,4,neck_roll,all 12 others
+156510.91440761462,-1,False,False,P08,4,neck_roll,all 12 others
+159090.91441001743,1,False,False,P08,4,neck_roll,all 12 others
+161190.9144119732,-1,False,False,P08,4,neck_roll,all 12 others
+163550.91441417113,1,False,False,P08,4,neck_roll,all 12 others
+166090.9144165367,-1,False,False,P08,4,neck_roll,all 12 others
+167850.91441817582,1,False,False,P08,4,neck_roll,all 12 others
+170450.91442059726,-1,False,False,P08,4,neck_roll,all 12 others
+172290.9144223109,1,False,False,P08,4,neck_roll,all 12 others
+175550.914425347,-1,False,False,P08,4,neck_roll,all 12 others
+179930.9144294262,-1,False,False,P08,4,neck_roll,all 12 others
+182473.79633723944,1,False,False,P08,5,seated_forward_lean,all 12 others
+419752.4467749102,1,True,True,P08,9,stand_up,all 12 others
+424650.8411541907,-1,False,False,P08,10,standing_tech_neck,all 12 others
+481125.97481835354,-1,True,True,P08,11,sit_down,all 12 others
+481925.97481908,1,True,False,P08,12,seated_reclined,all 12 others
+541750.7569654183,1,True,True,P08,13,stand_up,all 12 others
+542490.7569660889,-1,True,False,P08,14,standing_upright,all 12 others
+602604.9058419755,-1,True,True,P08,15,sit_down,all 12 others
+604104.1230925741,1,True,False,P08,16,seated_lean_right,all 12 others
+663370.0778429806,1,False,False,P08,17,seated_twist,all 12 others
+771820.8008860666,-1,False,False,P08,18,neck_up_down,all 12 others
+841660.462946577,1,True,True,P08,20,sit_to_stand,all 12 others
+844000.4629487563,-1,True,False,P08,20,sit_to_stand,all 12 others
+844640.4629493523,1,True,False,P08,20,sit_to_stand,all 12 others
+845440.4629500974,1,True,False,P08,20,sit_to_stand,all 12 others
+847660.4629521649,-1,True,True,P08,20,sit_to_stand,all 12 others
+849160.4629535619,1,True,False,P08,20,sit_to_stand,all 12 others
+850900.4629551824,-1,True,False,P08,20,sit_to_stand,all 12 others
+852280.4629564676,1,True,True,P08,20,sit_to_stand,all 12 others
+854060.4629581254,-1,True,False,P08,20,sit_to_stand,all 12 others
+855460.4629594292,1,True,False,P08,20,sit_to_stand,all 12 others
+857620.4629614409,-1,True,True,P08,20,sit_to_stand,all 12 others
+858960.4629626889,1,True,False,P08,20,sit_to_stand,all 12 others
+860780.4629643839,-1,True,False,P08,20,sit_to_stand,all 12 others
+862240.4629657436,1,True,True,P08,20,sit_to_stand,all 12 others
+863940.4629673269,-1,True,False,P08,20,sit_to_stand,all 12 others
+865400.4629686866,1,True,False,P08,20,sit_to_stand,all 12 others
+867340.4629704934,-1,True,True,P08,20,sit_to_stand,all 12 others
+868880.4629719276,1,True,False,P08,20,sit_to_stand,all 12 others
+870820.4629737344,-1,True,False,P08,20,sit_to_stand,all 12 others
+872380.4629751872,1,True,True,P08,20,sit_to_stand,all 12 others
+874200.4629768822,-1,True,False,P08,20,sit_to_stand,all 12 others
+875740.4629783165,1,True,False,P08,20,sit_to_stand,all 12 others
+877640.462980086,-1,True,True,P08,20,sit_to_stand,all 12 others
+879040.4629813898,1,True,False,P08,20,sit_to_stand,all 12 others
+880920.4629831407,-1,True,False,P08,20,sit_to_stand,all 12 others
+882320.4629844446,1,True,True,P08,20,sit_to_stand,all 12 others
+884360.4629863445,-1,True,False,P08,20,sit_to_stand,all 12 others
+885780.462987667,1,True,False,P08,20,sit_to_stand,all 12 others
+887820.4629895668,-1,True,True,P08,20,sit_to_stand,all 12 others
+889240.4629908893,1,True,False,P08,20,sit_to_stand,all 12 others
+891180.4629926961,-1,True,False,P08,20,sit_to_stand,all 12 others
+892660.4629940744,1,True,True,P08,20,sit_to_stand,all 12 others
+894740.4629960116,-1,True,False,P08,20,sit_to_stand,all 12 others
+896240.4629974086,1,True,False,P08,20,sit_to_stand,all 12 others
+898160.4629991967,-1,True,True,P08,20,sit_to_stand,all 12 others
+899720.4630006496,1,True,False,P08,20,sit_to_stand,all 12 others
+519.1292917588726,1,False,False,P09,0,seated_upright,6 other Bluetooth
+236817.0902917059,-1,False,False,P09,4,seated_slouch,6 other Bluetooth
+296781.972337733,-1,False,False,P09,5,stand_up,6 other Bluetooth
+419224.22104913555,-1,True,False,P09,8,sit_down,6 other Bluetooth
+539797.8858935526,-1,False,False,P09,11,stand_up,6 other Bluetooth
+602803.1901886528,-1,True,False,P09,13,sit_down,6 other Bluetooth
+727531.21535902,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+730731.2153620003,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+734311.2153653344,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+738311.2153690597,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+741731.2153722448,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+745551.2153758025,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+749331.2153793229,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+753191.2153829178,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+757251.215386699,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+763091.2153921379,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+771991.2154004266,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+774311.2154025873,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+776691.2154048039,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+780071.2154079517,-1,False,False,P09,16,neck_roll,6 other Bluetooth
+782629.8747523017,-1,True,False,P09,17,neck_side_to_side,6 other Bluetooth
+783029.8747526743,1,True,True,P09,17,neck_side_to_side,6 other Bluetooth
+843975.0515033882,-1,False,False,P09,18,sit_to_stand,6 other Bluetooth
+846095.0515053626,-1,True,False,P09,18,sit_to_stand,6 other Bluetooth
+848075.0515072066,1,True,True,P09,18,sit_to_stand,6 other Bluetooth
+851495.0515103918,-1,True,True,P09,18,sit_to_stand,6 other Bluetooth
+857135.0515156444,-1,True,False,P09,18,sit_to_stand,6 other Bluetooth
+859295.0515176561,1,True,True,P09,18,sit_to_stand,6 other Bluetooth
+861855.0515200403,-1,True,False,P09,18,sit_to_stand,6 other Bluetooth
+867255.0515250694,-1,True,True,P09,18,sit_to_stand,6 other Bluetooth
+872895.0515303221,-1,True,False,P09,18,sit_to_stand,6 other Bluetooth
+878075.0515351463,-1,True,False,P09,18,sit_to_stand,6 other Bluetooth
+883755.0515404362,-1,True,False,P09,18,sit_to_stand,6 other Bluetooth
+886215.0515427273,1,True,True,P09,18,sit_to_stand,6 other Bluetooth
+889695.0515459683,-1,True,True,P09,18,sit_to_stand,6 other Bluetooth
+895795.0515516493,-1,True,False,P09,18,sit_to_stand,6 other Bluetooth
+519.1292917588726,1,False,False,P09,0,seated_upright,"6 other Bluetooth, no transition tracking"
+236817.0902917059,-1,False,False,P09,4,seated_slouch,"6 other Bluetooth, no transition tracking"
+296781.972337733,-1,False,False,P09,5,stand_up,"6 other Bluetooth, no transition tracking"
+419224.22104913555,-1,True,False,P09,8,sit_down,"6 other Bluetooth, no transition tracking"
+539797.8858935526,-1,False,False,P09,11,stand_up,"6 other Bluetooth, no transition tracking"
+602803.1901886528,-1,True,False,P09,13,sit_down,"6 other Bluetooth, no transition tracking"
+727531.21535902,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+730731.2153620003,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+734311.2153653344,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+738311.2153690597,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+741731.2153722448,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+745551.2153758025,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+749331.2153793229,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+753191.2153829178,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+757251.215386699,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+763091.2153921379,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+771991.2154004266,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+774311.2154025873,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+776691.2154048039,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+780071.2154079517,-1,False,False,P09,16,neck_roll,"6 other Bluetooth, no transition tracking"
+782629.8747523017,-1,True,False,P09,17,neck_side_to_side,"6 other Bluetooth, no transition tracking"
+783029.8747526743,1,True,True,P09,17,neck_side_to_side,"6 other Bluetooth, no transition tracking"
+843975.0515033882,-1,False,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+846095.0515053626,-1,True,True,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+848075.0515072066,1,True,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+851495.0515103918,-1,True,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+857135.0515156444,-1,True,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+859295.0515176561,1,True,True,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+861855.0515200403,-1,True,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+867255.0515250694,-1,True,True,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+872895.0515303221,-1,True,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+878075.0515351463,-1,True,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+883755.0515404362,-1,True,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+886215.0515427273,1,True,True,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+889695.0515459683,-1,True,True,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+895795.0515516493,-1,True,False,P09,18,sit_to_stand,"6 other Bluetooth, no transition tracking"
+519.1292917588726,1,False,False,P09,0,seated_upright,all 12 others
+236817.0902917059,-1,False,False,P09,4,seated_slouch,all 12 others
+296781.972337733,-1,False,False,P09,5,stand_up,all 12 others
+419224.22104913555,-1,True,False,P09,8,sit_down,all 12 others
+539797.8858935526,-1,False,False,P09,11,stand_up,all 12 others
+602803.1901886528,-1,True,False,P09,13,sit_down,all 12 others
+727531.21535902,-1,False,False,P09,16,neck_roll,all 12 others
+730731.2153620003,-1,False,False,P09,16,neck_roll,all 12 others
+734311.2153653344,-1,False,False,P09,16,neck_roll,all 12 others
+738311.2153690597,-1,False,False,P09,16,neck_roll,all 12 others
+741731.2153722448,-1,False,False,P09,16,neck_roll,all 12 others
+745551.2153758025,-1,False,False,P09,16,neck_roll,all 12 others
+749331.2153793229,-1,False,False,P09,16,neck_roll,all 12 others
+753191.2153829178,-1,False,False,P09,16,neck_roll,all 12 others
+757251.215386699,-1,False,False,P09,16,neck_roll,all 12 others
+763091.2153921379,-1,False,False,P09,16,neck_roll,all 12 others
+771991.2154004266,-1,False,False,P09,16,neck_roll,all 12 others
+774311.2154025873,-1,False,False,P09,16,neck_roll,all 12 others
+776691.2154048039,-1,False,False,P09,16,neck_roll,all 12 others
+780071.2154079517,-1,False,False,P09,16,neck_roll,all 12 others
+782629.8747523017,-1,True,False,P09,17,neck_side_to_side,all 12 others
+783029.8747526743,1,True,True,P09,17,neck_side_to_side,all 12 others
+843975.0515033882,-1,False,False,P09,18,sit_to_stand,all 12 others
+846095.0515053626,-1,True,False,P09,18,sit_to_stand,all 12 others
+848075.0515072066,1,True,True,P09,18,sit_to_stand,all 12 others
+851495.0515103918,-1,True,True,P09,18,sit_to_stand,all 12 others
+857135.0515156444,-1,True,False,P09,18,sit_to_stand,all 12 others
+859295.0515176561,1,True,True,P09,18,sit_to_stand,all 12 others
+861855.0515200403,-1,True,False,P09,18,sit_to_stand,all 12 others
+867255.0515250694,-1,True,True,P09,18,sit_to_stand,all 12 others
+872895.0515303221,-1,True,False,P09,18,sit_to_stand,all 12 others
+878075.0515351463,-1,True,False,P09,18,sit_to_stand,all 12 others
+883755.0515404362,-1,True,False,P09,18,sit_to_stand,all 12 others
+886215.0515427273,1,True,True,P09,18,sit_to_stand,all 12 others
+889695.0515459683,-1,True,True,P09,18,sit_to_stand,all 12 others
+895795.0515516493,-1,True,False,P09,18,sit_to_stand,all 12 others
+125433.54050405696,-1,False,False,P10,2,seated_forward_lean,6 other Bluetooth
+179037.9748759577,1,True,True,P10,3,stand_up,6 other Bluetooth
+300339.9221071685,-1,True,True,P10,6,sit_down,6 other Bluetooth
+307035.75307058543,-1,False,False,P10,7,neck_up_down,6 other Bluetooth
+314655.7530776821,-1,False,False,P10,7,neck_up_down,6 other Bluetooth
+321375.7530839406,-1,False,False,P10,7,neck_up_down,6 other Bluetooth
+327715.7530898452,-1,False,False,P10,7,neck_up_down,6 other Bluetooth
+334575.75309623405,-1,False,False,P10,7,neck_up_down,6 other Bluetooth
+343095.7531041689,-1,False,False,P10,7,neck_up_down,6 other Bluetooth
+351575.75311206654,-1,False,False,P10,7,neck_up_down,6 other Bluetooth
+359935.7531198524,-1,False,False,P10,7,neck_up_down,6 other Bluetooth
+480870.4521145364,1,True,True,P10,10,stand_up,6 other Bluetooth
+484328.7937421324,-1,False,False,P10,11,standing_tech_neck,6 other Bluetooth
+543456.2019506646,-1,True,True,P10,12,sit_down,6 other Bluetooth
+665518.8939114362,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+669217.2857878525,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+673077.2857914474,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+676817.2857949305,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+680697.6826180965,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+684137.6826213002,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+687737.682624653,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+691337.6826280057,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+695457.6826318428,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+697717.6826339476,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+700797.682636816,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+704437.6826402061,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+708357.6826438569,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+712157.6826473959,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+716277.6826512329,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+720377.6826550514,-1,False,False,P10,15,neck_roll,6 other Bluetooth
+726887.8196840044,-1,True,False,P10,16,seated_twist,6 other Bluetooth
+784504.8793897917,-1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+786224.8793913936,1,True,True,P10,17,sit_to_stand,6 other Bluetooth
+788584.8793935915,-1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+790424.8793953052,1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+793344.8793980246,-1,True,True,P10,17,sit_to_stand,6 other Bluetooth
+795484.8794000177,1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+798424.8794027558,-1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+803684.8794076545,-1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+806324.8794101132,1,True,True,P10,17,sit_to_stand,6 other Bluetooth
+809464.8794130376,-1,True,True,P10,17,sit_to_stand,6 other Bluetooth
+811844.8794152541,1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+815124.8794183088,-1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+820824.8794236174,-1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+826904.8794292798,-1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+829144.879431366,1,True,True,P10,17,sit_to_stand,6 other Bluetooth
+832444.8794344394,-1,True,True,P10,17,sit_to_stand,6 other Bluetooth
+834644.8794364883,1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+837504.8794391518,-1,True,False,P10,17,sit_to_stand,6 other Bluetooth
+839744.879441238,1,True,True,P10,17,sit_to_stand,6 other Bluetooth
+125433.54050405696,-1,False,False,P10,2,seated_forward_lean,"6 other Bluetooth, no transition tracking"
+179037.9748759577,1,True,True,P10,3,stand_up,"6 other Bluetooth, no transition tracking"
+300339.9221071685,-1,True,True,P10,6,sit_down,"6 other Bluetooth, no transition tracking"
+307035.75307058543,-1,False,False,P10,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+314655.7530776821,-1,False,False,P10,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+321375.7530839406,-1,False,False,P10,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+327715.7530898452,-1,False,False,P10,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+334575.75309623405,-1,False,False,P10,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+343095.7531041689,-1,False,False,P10,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+351575.75311206654,-1,False,False,P10,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+359935.7531198524,-1,False,False,P10,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+480870.4521145364,1,True,True,P10,10,stand_up,"6 other Bluetooth, no transition tracking"
+484328.7937421324,-1,False,False,P10,11,standing_tech_neck,"6 other Bluetooth, no transition tracking"
+543456.2019506646,-1,True,True,P10,12,sit_down,"6 other Bluetooth, no transition tracking"
+665518.8939114362,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+669217.2857878525,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+673077.2857914474,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+676817.2857949305,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+680697.6826180965,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+684137.6826213002,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+687737.682624653,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+691337.6826280057,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+695457.6826318428,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+697717.6826339476,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+700797.682636816,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+704437.6826402061,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+708357.6826438569,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+712157.6826473959,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+716277.6826512329,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+720377.6826550514,-1,False,False,P10,15,neck_roll,"6 other Bluetooth, no transition tracking"
+726887.8196840044,-1,True,False,P10,16,seated_twist,"6 other Bluetooth, no transition tracking"
+784504.8793897917,-1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+786224.8793913936,1,True,True,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+788584.8793935915,-1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+790424.8793953052,1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+793344.8793980246,-1,True,True,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+795484.8794000177,1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+798424.8794027558,-1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+803684.8794076545,-1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+806324.8794101132,1,True,True,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+809464.8794130376,-1,True,True,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+811844.8794152541,1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+815124.8794183088,-1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+820824.8794236174,-1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+826904.8794292798,-1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+829144.879431366,1,True,True,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+832444.8794344394,-1,True,True,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+834644.8794364883,1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+837504.8794391518,-1,True,False,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+839744.879441238,1,True,True,P10,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+125433.54050405696,-1,False,False,P10,2,seated_forward_lean,all 12 others
+179037.9748759577,1,True,True,P10,3,stand_up,all 12 others
+300339.9221071685,-1,True,True,P10,6,sit_down,all 12 others
+307035.75307058543,-1,False,False,P10,7,neck_up_down,all 12 others
+314655.7530776821,-1,False,False,P10,7,neck_up_down,all 12 others
+321375.7530839406,-1,False,False,P10,7,neck_up_down,all 12 others
+327715.7530898452,-1,False,False,P10,7,neck_up_down,all 12 others
+334575.75309623405,-1,False,False,P10,7,neck_up_down,all 12 others
+343095.7531041689,-1,False,False,P10,7,neck_up_down,all 12 others
+351575.75311206654,-1,False,False,P10,7,neck_up_down,all 12 others
+359935.7531198524,-1,False,False,P10,7,neck_up_down,all 12 others
+480870.4521145364,1,True,True,P10,10,stand_up,all 12 others
+484328.7937421324,-1,False,False,P10,11,standing_tech_neck,all 12 others
+543456.2019506646,-1,True,True,P10,12,sit_down,all 12 others
+665518.8939114362,-1,False,False,P10,15,neck_roll,all 12 others
+669217.2857878525,-1,False,False,P10,15,neck_roll,all 12 others
+673077.2857914474,-1,False,False,P10,15,neck_roll,all 12 others
+676817.2857949305,-1,False,False,P10,15,neck_roll,all 12 others
+680697.6826180965,-1,False,False,P10,15,neck_roll,all 12 others
+684137.6826213002,-1,False,False,P10,15,neck_roll,all 12 others
+687737.682624653,-1,False,False,P10,15,neck_roll,all 12 others
+691337.6826280057,-1,False,False,P10,15,neck_roll,all 12 others
+695457.6826318428,-1,False,False,P10,15,neck_roll,all 12 others
+697717.6826339476,-1,False,False,P10,15,neck_roll,all 12 others
+700797.682636816,-1,False,False,P10,15,neck_roll,all 12 others
+704437.6826402061,-1,False,False,P10,15,neck_roll,all 12 others
+708357.6826438569,-1,False,False,P10,15,neck_roll,all 12 others
+712157.6826473959,-1,False,False,P10,15,neck_roll,all 12 others
+716277.6826512329,-1,False,False,P10,15,neck_roll,all 12 others
+720377.6826550514,-1,False,False,P10,15,neck_roll,all 12 others
+726887.8196840044,-1,True,False,P10,16,seated_twist,all 12 others
+784504.8793897917,-1,True,False,P10,17,sit_to_stand,all 12 others
+786224.8793913936,1,True,True,P10,17,sit_to_stand,all 12 others
+788584.8793935915,-1,True,False,P10,17,sit_to_stand,all 12 others
+790424.8793953052,1,True,False,P10,17,sit_to_stand,all 12 others
+793344.8793980246,-1,True,True,P10,17,sit_to_stand,all 12 others
+795484.8794000177,1,True,False,P10,17,sit_to_stand,all 12 others
+798424.8794027558,-1,True,False,P10,17,sit_to_stand,all 12 others
+803684.8794076545,-1,True,False,P10,17,sit_to_stand,all 12 others
+806324.8794101132,1,True,True,P10,17,sit_to_stand,all 12 others
+809464.8794130376,-1,True,True,P10,17,sit_to_stand,all 12 others
+811844.8794152541,1,True,False,P10,17,sit_to_stand,all 12 others
+815124.8794183088,-1,True,False,P10,17,sit_to_stand,all 12 others
+820824.8794236174,-1,True,False,P10,17,sit_to_stand,all 12 others
+826904.8794292798,-1,True,False,P10,17,sit_to_stand,all 12 others
+829144.879431366,1,True,True,P10,17,sit_to_stand,all 12 others
+832444.8794344394,-1,True,True,P10,17,sit_to_stand,all 12 others
+834644.8794364883,1,True,False,P10,17,sit_to_stand,all 12 others
+837504.8794391518,-1,True,False,P10,17,sit_to_stand,all 12 others
+839744.879441238,1,True,True,P10,17,sit_to_stand,all 12 others
+119506.55126977246,1,True,True,P11,2,stand_up,6 other Bluetooth
+181379.97027352173,-1,True,True,P11,4,sit_down,6 other Bluetooth
+184159.80556622334,1,False,False,P11,5,seated_twist,6 other Bluetooth
+361234.3188377917,1,True,True,P11,8,stand_up,6 other Bluetooth
+423570.4275299171,-1,True,True,P11,10,sit_down,6 other Bluetooth
+425969.72952775005,1,False,False,P11,11,seated_lean_left,6 other Bluetooth
+544734.5070279706,1,True,True,P11,13,stand_up,6 other Bluetooth
+545554.5070287343,-1,True,False,P11,13,stand_up,6 other Bluetooth
+605883.2822827995,1,True,False,P11,15,sit_down,6 other Bluetooth
+606463.2822833396,-1,True,True,P11,15,sit_down,6 other Bluetooth
+608502.282576561,1,True,False,P11,16,seated_forward_lean,6 other Bluetooth
+746360.0947667798,1,False,False,P11,18,neck_roll,6 other Bluetooth
+759479.9165174551,1,False,False,P11,18,neck_roll,6 other Bluetooth
+765159.916522745,1,False,False,P11,18,neck_roll,6 other Bluetooth
+770939.8651832668,1,False,False,P11,18,neck_roll,6 other Bluetooth
+776239.7829723265,1,False,False,P11,18,neck_roll,6 other Bluetooth
+781759.7183068935,1,False,False,P11,18,neck_roll,6 other Bluetooth
+789795.8884316646,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+791355.826889459,1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+793695.8268916383,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+795875.7357649188,1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+798535.7357673962,-1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+801115.7273492459,1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+801895.7273499724,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+803615.7273515742,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+806315.7273540888,1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+807055.7100972543,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+809055.7100991169,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+811695.6973894881,1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+814575.6973921703,-1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+817015.6176405177,1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+819435.6176427715,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+821935.6176450998,1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+822655.6176457703,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+824235.598181203,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+827015.5981837921,1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+829735.5933073591,-1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+832555.5779311722,1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+835315.5779337427,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+837935.5073490329,1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+838695.5073497407,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+840995.4382229513,-1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+844015.4382257638,1,True,True,P11,19,sit_to_stand,6 other Bluetooth
+844815.3874310115,-1,True,False,P11,19,sit_to_stand,6 other Bluetooth
+119506.55126977246,1,True,True,P11,2,stand_up,"6 other Bluetooth, no transition tracking"
+181379.97027352173,-1,True,True,P11,4,sit_down,"6 other Bluetooth, no transition tracking"
+184159.80556622334,1,False,False,P11,5,seated_twist,"6 other Bluetooth, no transition tracking"
+361234.3188377917,1,True,True,P11,8,stand_up,"6 other Bluetooth, no transition tracking"
+423570.4275299171,-1,True,True,P11,10,sit_down,"6 other Bluetooth, no transition tracking"
+425969.72952775005,1,False,False,P11,11,seated_lean_left,"6 other Bluetooth, no transition tracking"
+544734.5070279706,1,True,True,P11,13,stand_up,"6 other Bluetooth, no transition tracking"
+545554.5070287343,-1,True,False,P11,13,stand_up,"6 other Bluetooth, no transition tracking"
+605883.2822827995,1,True,False,P11,15,sit_down,"6 other Bluetooth, no transition tracking"
+606463.2822833396,-1,True,True,P11,15,sit_down,"6 other Bluetooth, no transition tracking"
+608502.282576561,1,True,False,P11,16,seated_forward_lean,"6 other Bluetooth, no transition tracking"
+746360.0947667798,1,False,False,P11,18,neck_roll,"6 other Bluetooth, no transition tracking"
+759479.9165174551,1,False,False,P11,18,neck_roll,"6 other Bluetooth, no transition tracking"
+765159.916522745,1,False,False,P11,18,neck_roll,"6 other Bluetooth, no transition tracking"
+770939.8651832668,1,False,False,P11,18,neck_roll,"6 other Bluetooth, no transition tracking"
+776239.7829723265,1,False,False,P11,18,neck_roll,"6 other Bluetooth, no transition tracking"
+781759.7183068935,1,False,False,P11,18,neck_roll,"6 other Bluetooth, no transition tracking"
+789795.8884316646,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+791355.826889459,1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+793695.8268916383,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+795875.7357649188,1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+798535.7357673962,-1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+801115.7273492459,1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+801895.7273499724,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+803615.7273515742,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+806315.7273540888,1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+807055.7100972543,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+809055.7100991169,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+811695.6973894881,1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+814575.6973921703,-1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+817015.6176405177,1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+819435.6176427715,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+821935.6176450998,1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+822655.6176457703,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+824235.598181203,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+827015.5981837921,1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+829735.5933073591,-1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+832555.5779311722,1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+835315.5779337427,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+837935.5073490329,1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+838695.5073497407,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+840995.4382229513,-1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+844015.4382257638,1,True,True,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+844815.3874310115,-1,True,False,P11,19,sit_to_stand,"6 other Bluetooth, no transition tracking"
+119506.55126977246,1,True,True,P11,2,stand_up,all 12 others
+181379.97027352173,-1,True,True,P11,4,sit_down,all 12 others
+184159.80556622334,1,False,False,P11,5,seated_twist,all 12 others
+361234.3188377917,1,True,True,P11,8,stand_up,all 12 others
+423570.4275299171,-1,True,True,P11,10,sit_down,all 12 others
+425969.72952775005,1,False,False,P11,11,seated_lean_left,all 12 others
+544734.5070279706,1,True,True,P11,13,stand_up,all 12 others
+545554.5070287343,-1,True,False,P11,13,stand_up,all 12 others
+605883.2822827995,1,True,False,P11,15,sit_down,all 12 others
+606463.2822833396,-1,True,True,P11,15,sit_down,all 12 others
+608502.282576561,1,True,False,P11,16,seated_forward_lean,all 12 others
+746360.0947667798,1,False,False,P11,18,neck_roll,all 12 others
+759479.9165174551,1,False,False,P11,18,neck_roll,all 12 others
+765159.916522745,1,False,False,P11,18,neck_roll,all 12 others
+770939.8651832668,1,False,False,P11,18,neck_roll,all 12 others
+776239.7829723265,1,False,False,P11,18,neck_roll,all 12 others
+781759.7183068935,1,False,False,P11,18,neck_roll,all 12 others
+789795.8884316646,-1,True,False,P11,19,sit_to_stand,all 12 others
+791355.826889459,1,True,True,P11,19,sit_to_stand,all 12 others
+793695.8268916383,-1,True,False,P11,19,sit_to_stand,all 12 others
+795875.7357649188,1,True,False,P11,19,sit_to_stand,all 12 others
+798535.7357673962,-1,True,True,P11,19,sit_to_stand,all 12 others
+801115.7273492459,1,True,False,P11,19,sit_to_stand,all 12 others
+801895.7273499724,-1,True,False,P11,19,sit_to_stand,all 12 others
+803615.7273515742,-1,True,False,P11,19,sit_to_stand,all 12 others
+806315.7273540888,1,True,True,P11,19,sit_to_stand,all 12 others
+807055.7100972543,-1,True,False,P11,19,sit_to_stand,all 12 others
+809055.7100991169,-1,True,False,P11,19,sit_to_stand,all 12 others
+811695.6973894881,1,True,False,P11,19,sit_to_stand,all 12 others
+814575.6973921703,-1,True,True,P11,19,sit_to_stand,all 12 others
+817015.6176405177,1,True,False,P11,19,sit_to_stand,all 12 others
+819435.6176427715,-1,True,False,P11,19,sit_to_stand,all 12 others
+821935.6176450998,1,True,True,P11,19,sit_to_stand,all 12 others
+822655.6176457703,-1,True,False,P11,19,sit_to_stand,all 12 others
+824235.598181203,-1,True,False,P11,19,sit_to_stand,all 12 others
+827015.5981837921,1,True,False,P11,19,sit_to_stand,all 12 others
+829735.5933073591,-1,True,True,P11,19,sit_to_stand,all 12 others
+832555.5779311722,1,True,False,P11,19,sit_to_stand,all 12 others
+835315.5779337427,-1,True,False,P11,19,sit_to_stand,all 12 others
+837935.5073490329,1,True,True,P11,19,sit_to_stand,all 12 others
+838695.5073497407,-1,True,False,P11,19,sit_to_stand,all 12 others
+840995.4382229513,-1,True,True,P11,19,sit_to_stand,all 12 others
+844015.4382257638,1,True,True,P11,19,sit_to_stand,all 12 others
+844815.3874310115,-1,True,False,P11,19,sit_to_stand,all 12 others
+178814.04347974807,-1,False,False,P12,3,stand_up,6 other Bluetooth
+179554.04348043725,1,True,True,P12,3,stand_up,6 other Bluetooth
+181354.043482095,-1,True,False,P12,4,standing_slouch,6 other Bluetooth
+241620.3953995919,-1,True,True,P12,5,sit_down,6 other Bluetooth
+362589.13954714127,-1,False,False,P12,8,seated_lean_right,6 other Bluetooth
+422058.3081297148,1,False,False,P12,9,seated_slouch,6 other Bluetooth
+481282.31767133344,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+484162.31767401565,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+487882.31767748017,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+491382.3176807398,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+495022.3176841298,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+498822.31768766884,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+502102.3176907236,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+505442.3176938342,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+508702.3176968703,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+511882.3176998319,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+514342.31770212296,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+517402.3177049728,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+520422.3177077854,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+523602.317710747,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+526722.3177136527,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+530122.3177168192,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+533562.317720023,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+537022.3177232454,-1,False,False,P12,10,neck_roll,6 other Bluetooth
+599522.7668376155,-1,False,False,P12,12,neck_up_down,6 other Bluetooth
+659622.4325880986,-1,False,False,P12,13,stand_up,6 other Bluetooth
+721958.2525080582,-1,True,True,P12,15,sit_down,6 other Bluetooth
+782502.9134672685,-1,False,False,P12,17,sit_to_stand,6 other Bluetooth
+784302.7744257441,-1,True,False,P12,17,sit_to_stand,6 other Bluetooth
+787042.7744282959,1,True,True,P12,17,sit_to_stand,6 other Bluetooth
+789662.774430736,-1,True,False,P12,17,sit_to_stand,6 other Bluetooth
+794682.7744354112,-1,True,True,P12,17,sit_to_stand,6 other Bluetooth
+799722.7744401051,-1,True,False,P12,17,sit_to_stand,6 other Bluetooth
+805522.7744455067,-1,True,False,P12,17,sit_to_stand,6 other Bluetooth
+811662.7744512251,-1,True,False,P12,17,sit_to_stand,6 other Bluetooth
+814782.7744541308,1,True,True,P12,17,sit_to_stand,6 other Bluetooth
+817902.7744570365,-1,True,True,P12,17,sit_to_stand,6 other Bluetooth
+823682.7744624196,-1,True,False,P12,17,sit_to_stand,6 other Bluetooth
+826002.7744645802,1,True,True,P12,17,sit_to_stand,6 other Bluetooth
+828502.7744669085,-1,True,False,P12,17,sit_to_stand,6 other Bluetooth
+833902.7744719377,-1,True,True,P12,17,sit_to_stand,6 other Bluetooth
+839522.7744771717,-1,True,False,P12,17,sit_to_stand,6 other Bluetooth
+178814.04347974807,-1,False,False,P12,3,stand_up,"6 other Bluetooth, no transition tracking"
+179554.04348043725,1,True,True,P12,3,stand_up,"6 other Bluetooth, no transition tracking"
+181354.043482095,-1,True,False,P12,4,standing_slouch,"6 other Bluetooth, no transition tracking"
+241620.3953995919,-1,True,True,P12,5,sit_down,"6 other Bluetooth, no transition tracking"
+362589.13954714127,-1,False,False,P12,8,seated_lean_right,"6 other Bluetooth, no transition tracking"
+422058.3081297148,1,False,False,P12,9,seated_slouch,"6 other Bluetooth, no transition tracking"
+481282.31767133344,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+484162.31767401565,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+487882.31767748017,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+491382.3176807398,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+495022.3176841298,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+498822.31768766884,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+502102.3176907236,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+505442.3176938342,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+508702.3176968703,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+511882.3176998319,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+514342.31770212296,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+517402.3177049728,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+520422.3177077854,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+523602.317710747,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+526722.3177136527,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+530122.3177168192,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+533562.317720023,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+537022.3177232454,-1,False,False,P12,10,neck_roll,"6 other Bluetooth, no transition tracking"
+599522.7668376155,-1,False,False,P12,12,neck_up_down,"6 other Bluetooth, no transition tracking"
+659622.4325880986,-1,False,False,P12,13,stand_up,"6 other Bluetooth, no transition tracking"
+721958.2525080582,-1,True,False,P12,15,sit_down,"6 other Bluetooth, no transition tracking"
+782502.9134672685,-1,False,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+784302.7744257441,-1,True,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+787042.7744282959,1,True,True,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+789662.774430736,-1,True,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+794682.7744354112,-1,True,True,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+799722.7744401051,-1,True,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+805522.7744455067,-1,True,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+811662.7744512251,-1,True,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+814782.7744541308,1,True,True,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+817902.7744570365,-1,True,True,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+823682.7744624196,-1,True,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+826002.7744645802,1,True,True,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+828502.7744669085,-1,True,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+833902.7744719377,-1,True,True,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+839522.7744771717,-1,True,False,P12,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+178814.04347974807,-1,False,False,P12,3,stand_up,all 12 others
+179554.04348043725,1,True,True,P12,3,stand_up,all 12 others
+181354.043482095,-1,True,False,P12,4,standing_slouch,all 12 others
+241620.3953995919,-1,True,True,P12,5,sit_down,all 12 others
+362589.13954714127,-1,False,False,P12,8,seated_lean_right,all 12 others
+422058.3081297148,1,False,False,P12,9,seated_slouch,all 12 others
+481282.31767133344,-1,False,False,P12,10,neck_roll,all 12 others
+484162.31767401565,-1,False,False,P12,10,neck_roll,all 12 others
+487882.31767748017,-1,False,False,P12,10,neck_roll,all 12 others
+491382.3176807398,-1,False,False,P12,10,neck_roll,all 12 others
+495022.3176841298,-1,False,False,P12,10,neck_roll,all 12 others
+498822.31768766884,-1,False,False,P12,10,neck_roll,all 12 others
+502102.3176907236,-1,False,False,P12,10,neck_roll,all 12 others
+505442.3176938342,-1,False,False,P12,10,neck_roll,all 12 others
+508702.3176968703,-1,False,False,P12,10,neck_roll,all 12 others
+511882.3176998319,-1,False,False,P12,10,neck_roll,all 12 others
+514342.31770212296,-1,False,False,P12,10,neck_roll,all 12 others
+517402.3177049728,-1,False,False,P12,10,neck_roll,all 12 others
+520422.3177077854,-1,False,False,P12,10,neck_roll,all 12 others
+523602.317710747,-1,False,False,P12,10,neck_roll,all 12 others
+526722.3177136527,-1,False,False,P12,10,neck_roll,all 12 others
+530122.3177168192,-1,False,False,P12,10,neck_roll,all 12 others
+533562.317720023,-1,False,False,P12,10,neck_roll,all 12 others
+537022.3177232454,-1,False,False,P12,10,neck_roll,all 12 others
+599522.7668376155,-1,False,False,P12,12,neck_up_down,all 12 others
+659622.4325880986,-1,False,False,P12,13,stand_up,all 12 others
+721958.2525080582,-1,True,True,P12,15,sit_down,all 12 others
+782502.9134672685,-1,False,False,P12,17,sit_to_stand,all 12 others
+784302.7744257441,-1,True,False,P12,17,sit_to_stand,all 12 others
+787042.7744282959,1,True,True,P12,17,sit_to_stand,all 12 others
+789662.774430736,-1,True,False,P12,17,sit_to_stand,all 12 others
+794682.7744354112,-1,True,True,P12,17,sit_to_stand,all 12 others
+799722.7744401051,-1,True,False,P12,17,sit_to_stand,all 12 others
+805522.7744455067,-1,True,False,P12,17,sit_to_stand,all 12 others
+811662.7744512251,-1,True,False,P12,17,sit_to_stand,all 12 others
+814782.7744541308,1,True,True,P12,17,sit_to_stand,all 12 others
+817902.7744570365,-1,True,True,P12,17,sit_to_stand,all 12 others
+823682.7744624196,-1,True,False,P12,17,sit_to_stand,all 12 others
+826002.7744645802,1,True,True,P12,17,sit_to_stand,all 12 others
+828502.7744669085,-1,True,False,P12,17,sit_to_stand,all 12 others
+833902.7744719377,-1,True,True,P12,17,sit_to_stand,all 12 others
+839522.7744771717,-1,True,False,P12,17,sit_to_stand,all 12 others
+62554.80469054449,1,False,False,P13,1,seated_reclined,6 other Bluetooth
+178369.8775007017,1,False,False,P13,3,seated_lean_right,6 other Bluetooth
+238945.605896323,1,False,False,P13,4,neck_roll,6 other Bluetooth
+244185.54027462658,1,False,False,P13,4,neck_roll,6 other Bluetooth
+264465.24331441894,1,False,False,P13,4,neck_roll,6 other Bluetooth
+268385.2433180697,-1,False,False,P13,4,neck_roll,6 other Bluetooth
+271425.1973547768,1,False,False,P13,4,neck_roll,6 other Bluetooth
+274665.19735779427,-1,False,False,P13,4,neck_roll,6 other Bluetooth
+277585.19736051373,1,False,False,P13,4,neck_roll,6 other Bluetooth
+280665.18373068236,-1,False,False,P13,4,neck_roll,6 other Bluetooth
+292485.078729948,-1,False,False,P13,4,neck_roll,6 other Bluetooth
+295145.07873242535,1,False,False,P13,4,neck_roll,6 other Bluetooth
+442048.1032742588,1,False,False,P13,7,neck_up_down,6 other Bluetooth
+449828.0706072161,-1,False,False,P13,7,neck_up_down,6 other Bluetooth
+454948.01010430604,-1,False,False,P13,7,neck_up_down,6 other Bluetooth
+463007.9355207905,1,False,False,P13,7,neck_up_down,6 other Bluetooth
+465007.93552265316,-1,False,False,P13,7,neck_up_down,6 other Bluetooth
+471167.8770622872,-1,False,False,P13,7,neck_up_down,6 other Bluetooth
+475525.74389633816,1,False,False,P13,8,seated_tech_neck,6 other Bluetooth
+594871.1566466074,1,True,True,P13,10,stand_up,6 other Bluetooth
+716034.64362795,-1,True,True,P13,13,sit_down,6 other Bluetooth
+718294.6436300362,1,True,False,P13,14,seated_twist,6 other Bluetooth
+777488.2719634222,1,True,True,P13,15,stand_up,6 other Bluetooth
+840803.7934445571,-1,True,True,P13,17,sit_to_stand,6 other Bluetooth
+843303.7234870978,1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+845743.7234893702,-1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+847983.7234914564,1,True,True,P13,17,sit_to_stand,6 other Bluetooth
+850563.7234938592,-1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+852983.6493209265,1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+855483.6128608119,-1,True,True,P13,17,sit_to_stand,6 other Bluetooth
+858363.6128634941,1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+860943.5248202905,-1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+863463.5248226374,1,True,True,P13,17,sit_to_stand,6 other Bluetooth
+866063.507571144,-1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+868883.503944872,1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+871443.5039472561,-1,True,True,P13,17,sit_to_stand,6 other Bluetooth
+873863.4783205604,1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+875943.4783224976,-1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+878803.4783251612,1,True,True,P13,17,sit_to_stand,6 other Bluetooth
+881083.4646112313,-1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+883883.464613839,1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+886263.4121954003,-1,True,True,P13,17,sit_to_stand,6 other Bluetooth
+888823.4121977845,1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+891343.3502378436,-1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+894103.350240414,1,True,True,P13,17,sit_to_stand,6 other Bluetooth
+896623.350242761,-1,True,False,P13,17,sit_to_stand,6 other Bluetooth
+62554.80469054449,1,False,False,P13,1,seated_reclined,"6 other Bluetooth, no transition tracking"
+178369.8775007017,1,False,False,P13,3,seated_lean_right,"6 other Bluetooth, no transition tracking"
+238945.605896323,1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+244185.54027462658,1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+264465.24331441894,1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+268385.2433180697,-1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+271425.1973547768,1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+274665.19735779427,-1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+277585.19736051373,1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+280665.18373068236,-1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+292485.078729948,-1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+295145.07873242535,1,False,False,P13,4,neck_roll,"6 other Bluetooth, no transition tracking"
+442048.1032742588,1,False,False,P13,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+449828.0706072161,-1,False,False,P13,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+454948.01010430604,-1,False,False,P13,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+463007.9355207905,1,False,False,P13,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+465007.93552265316,-1,False,False,P13,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+471167.8770622872,-1,False,False,P13,7,neck_up_down,"6 other Bluetooth, no transition tracking"
+475525.74389633816,1,False,False,P13,8,seated_tech_neck,"6 other Bluetooth, no transition tracking"
+594871.1566466074,1,True,True,P13,10,stand_up,"6 other Bluetooth, no transition tracking"
+716034.64362795,-1,True,True,P13,13,sit_down,"6 other Bluetooth, no transition tracking"
+718294.6436300362,1,True,False,P13,14,seated_twist,"6 other Bluetooth, no transition tracking"
+777488.2719634222,1,True,True,P13,15,stand_up,"6 other Bluetooth, no transition tracking"
+840803.7934445571,-1,True,True,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+843303.7234870978,1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+845743.7234893702,-1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+847983.7234914564,1,True,True,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+850563.7234938592,-1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+852983.6493209265,1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+855483.6128608119,-1,True,True,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+858363.6128634941,1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+860943.5248202905,-1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+863463.5248226374,1,True,True,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+866063.507571144,-1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+868883.503944872,1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+871443.5039472561,-1,True,True,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+873863.4783205604,1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+875943.4783224976,-1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+878803.4783251612,1,True,True,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+881083.4646112313,-1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+883883.464613839,1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+886263.4121954003,-1,True,True,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+888823.4121977845,1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+891343.3502378436,-1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+894103.350240414,1,True,True,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+896623.350242761,-1,True,False,P13,17,sit_to_stand,"6 other Bluetooth, no transition tracking"
+62554.80469054449,1,False,False,P13,1,seated_reclined,all 12 others
+178369.8775007017,1,False,False,P13,3,seated_lean_right,all 12 others
+238945.605896323,1,False,False,P13,4,neck_roll,all 12 others
+244185.54027462658,1,False,False,P13,4,neck_roll,all 12 others
+264465.24331441894,1,False,False,P13,4,neck_roll,all 12 others
+268385.2433180697,-1,False,False,P13,4,neck_roll,all 12 others
+271425.1973547768,1,False,False,P13,4,neck_roll,all 12 others
+274665.19735779427,-1,False,False,P13,4,neck_roll,all 12 others
+277585.19736051373,1,False,False,P13,4,neck_roll,all 12 others
+280665.18373068236,-1,False,False,P13,4,neck_roll,all 12 others
+292485.078729948,-1,False,False,P13,4,neck_roll,all 12 others
+295145.07873242535,1,False,False,P13,4,neck_roll,all 12 others
+442048.1032742588,1,False,False,P13,7,neck_up_down,all 12 others
+449828.0706072161,-1,False,False,P13,7,neck_up_down,all 12 others
+454948.01010430604,-1,False,False,P13,7,neck_up_down,all 12 others
+463007.9355207905,1,False,False,P13,7,neck_up_down,all 12 others
+465007.93552265316,-1,False,False,P13,7,neck_up_down,all 12 others
+471167.8770622872,-1,False,False,P13,7,neck_up_down,all 12 others
+475525.74389633816,1,False,False,P13,8,seated_tech_neck,all 12 others
+594871.1566466074,1,True,True,P13,10,stand_up,all 12 others
+716034.64362795,-1,True,True,P13,13,sit_down,all 12 others
+718294.6436300362,1,True,False,P13,14,seated_twist,all 12 others
+777488.2719634222,1,True,True,P13,15,stand_up,all 12 others
+840803.7934445571,-1,True,True,P13,17,sit_to_stand,all 12 others
+843303.7234870978,1,True,False,P13,17,sit_to_stand,all 12 others
+845743.7234893702,-1,True,False,P13,17,sit_to_stand,all 12 others
+847983.7234914564,1,True,True,P13,17,sit_to_stand,all 12 others
+850563.7234938592,-1,True,False,P13,17,sit_to_stand,all 12 others
+852983.6493209265,1,True,False,P13,17,sit_to_stand,all 12 others
+855483.6128608119,-1,True,True,P13,17,sit_to_stand,all 12 others
+858363.6128634941,1,True,False,P13,17,sit_to_stand,all 12 others
+860943.5248202905,-1,True,False,P13,17,sit_to_stand,all 12 others
+863463.5248226374,1,True,True,P13,17,sit_to_stand,all 12 others
+866063.507571144,-1,True,False,P13,17,sit_to_stand,all 12 others
+868883.503944872,1,True,False,P13,17,sit_to_stand,all 12 others
+871443.5039472561,-1,True,True,P13,17,sit_to_stand,all 12 others
+873863.4783205604,1,True,False,P13,17,sit_to_stand,all 12 others
+875943.4783224976,-1,True,False,P13,17,sit_to_stand,all 12 others
+878803.4783251612,1,True,True,P13,17,sit_to_stand,all 12 others
+881083.4646112313,-1,True,False,P13,17,sit_to_stand,all 12 others
+883883.464613839,1,True,False,P13,17,sit_to_stand,all 12 others
+886263.4121954003,-1,True,True,P13,17,sit_to_stand,all 12 others
+888823.4121977845,1,True,False,P13,17,sit_to_stand,all 12 others
+891343.3502378436,-1,True,False,P13,17,sit_to_stand,all 12 others
+894103.350240414,1,True,True,P13,17,sit_to_stand,all 12 others
+896623.350242761,-1,True,False,P13,17,sit_to_stand,all 12 others

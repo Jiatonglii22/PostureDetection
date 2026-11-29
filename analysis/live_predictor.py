@@ -18,6 +18,13 @@ exactly as standardize_data_files.py paired the training data, and features
 come from features.summarize_window, the same function 04_extract_features.py
 uses. 07_replay_check.py verifies that replayed recordings give the same
 features as training.
+
+Sitting or standing is tracked from transitions rather than decided window
+by window, because the back sensors see almost the same tilt in both (see
+transitions.py): the wearer starts seated (calibration is done sitting), a
+detected rise of the head means they stood up, a drop that they sat down.
+If no transition is seen but the activity model is very sure for
+FALLBACK_SECONDS that the position is wrong, it switches anyway.
 """
 
 from bisect import bisect_left
@@ -27,12 +34,22 @@ import joblib
 import numpy as np
 
 import features
+import transitions
 from live_model import check_bundle
 
 BRACE_FIELDS = [
     "ax_upper", "ay_upper", "az_upper", "gx_upper", "gy_upper", "gz_upper",
     "ax_lower", "ay_lower", "az_lower", "gx_lower", "gy_lower", "gz_lower",
 ]
+LOWER_GYRO_INDEX = [BRACE_FIELDS.index(f) for f in transitions.LOWER_GYRO_FIELDS]
+
+# Switch position without a detected transition only when the activity model
+# has been this sure for this long. Per recording, the held-out average
+# standing probability went up to 0.61 for seated postures and down to 0.19
+# for standing ones, so the thresholds are well outside both.
+FALLBACK_SECONDS = 30
+FALLBACK_TO_STANDING = 0.85
+FALLBACK_TO_SEATED = 0.10
 
 
 def majority_vote(labels):
@@ -46,11 +63,15 @@ def majority_vote(labels):
 
 class PosturePredictor:
 
-    def __init__(self, bundle=None, sensor_columns=None, smoothing=3, hop_ms=500):
+    def __init__(self, bundle=None, sensor_columns=None, smoothing=3, hop_ms=500,
+                 track_transitions=True):
         """bundle: from live_model.train_bundle. Without one, the predictor
         only computes features (used by the replay check).
         smoothing: how many recent predictions vote on the reported label
-        (1 = no smoothing)."""
+        (1 = no smoothing).
+        track_transitions: decide sitting or standing from detected
+        transitions (default). False: from the activity model window by
+        window, as before; kept for comparison."""
         if bundle is not None:
             self.bundle = check_bundle(bundle)
             sensor_columns = bundle["sensor_columns"]
@@ -72,6 +93,7 @@ class PosturePredictor:
 
         self.smoothing = smoothing
         self.hop_ms = hop_ms
+        self.track_transitions = track_transitions
         self.reset()
 
     @classmethod
@@ -93,6 +115,14 @@ class PosturePredictor:
         self._calibration_values = []
         self._history = deque(maxlen=self.smoothing)
         self._last_prediction_at = None
+        # Sitting or standing
+        self.position = "seated"
+        self._height = transitions.HeightChangeDetector()
+        self._pending_transitions = deque()   # (app time, +1 up / -1 down) awaiting the brace check
+        self.transitions = []                 # every detection: app time, direction, accepted
+        self._last_transition_ms = None
+        self._standing_share = deque()        # (time, P(standing | not moving)) for the fallback
+        self.fallback_switches = 0
 
     # ------------------------------------------------------------------
     # Input
@@ -117,6 +147,13 @@ class PosturePredictor:
         values[self._gravity] *= features.GRAVITY_TO_MS2
         self._head_times.append(float(time_ms))
         self._head_values.append(values)
+        direction = self._height.add(
+            float(time_ms),
+            [sample["gravity_x"], sample["gravity_y"], sample["gravity_z"]],
+            [sample["user_acc_x"], sample["user_acc_y"], sample["user_acc_z"]],
+        )
+        if direction:
+            self._pending_transitions.append((float(time_ms), direction))
         self._pair_ready()
 
     def add_paired(self, time_ms, values):
@@ -157,6 +194,7 @@ class PosturePredictor:
         if cut > 200:
             del self._head_times[:cut]
             del self._head_values[:cut]
+        self._check_transitions(final)
 
     def _append_paired(self, time_ms, values):
         if self.origin_ms is None:
@@ -178,6 +216,51 @@ class PosturePredictor:
             else:
                 self.baseline = np.mean(self._calibration_values, axis=0)
                 self._calibrating = False
+
+    # ------------------------------------------------------------------
+    # Sitting or standing
+    # ------------------------------------------------------------------
+
+    def _check_transitions(self, final=False):
+        """Accept or reject detected head rises and drops once the brace
+        samples up to that moment have been paired."""
+        while self._pending_transitions and self._times:
+            time_ms, direction = self._pending_transitions[0]
+            relative = time_ms - self.origin_ms
+            if self._times[-1] < relative and not final:
+                return  # brace data for that moment hasn't arrived yet
+            self._pending_transitions.popleft()
+            gyro = [v[LOWER_GYRO_INDEX] for v in self._values]
+            moved = transitions.back_moved(self._times, gyro, relative)
+            new_position = "standing" if direction > 0 else "seated"
+            held_off = (self._last_transition_ms is not None
+                        and time_ms - self._last_transition_ms < transitions.HOLD_OFF_S * 1000)
+            accepted = moved and new_position != self.position and not held_off
+            self.transitions.append({"time_ms": time_ms, "direction": direction,
+                                     "back_moved": moved, "accepted": accepted})
+            if accepted:
+                self.position = new_position
+                self._last_transition_ms = time_ms
+                self._standing_share.clear()
+
+    def _fallback(self, now, activity_probabilities):
+        """Switch position without a transition if the activity model has
+        been very sure for FALLBACK_SECONDS that it's wrong."""
+        seated = activity_probabilities.get("seated", 0.0)
+        standing = activity_probabilities.get("standing", 0.0)
+        if seated + standing == 0:
+            return
+        self._standing_share.append((now, standing / (seated + standing)))
+        while self._standing_share[0][0] < now - FALLBACK_SECONDS * 1000:
+            self._standing_share.popleft()
+        if self._standing_share[-1][0] - self._standing_share[0][0] < 0.9 * FALLBACK_SECONDS * 1000:
+            return
+        share = np.mean([s for _, s in self._standing_share])
+        if (self.position == "seated" and share > FALLBACK_TO_STANDING) or (
+                self.position == "standing" and share < FALLBACK_TO_SEATED):
+            self.position = "standing" if self.position == "seated" else "seated"
+            self._standing_share.clear()
+            self.fallback_switches += 1
 
     # ------------------------------------------------------------------
     # Calibration
@@ -256,6 +339,7 @@ class PosturePredictor:
             "activity_confidence": None,
             "posture": None,
             "posture_confidence": None,
+            "position": self.position if self.track_transitions else None,
             "calibration_progress": round(self.calibration_progress(), 3),
         }
 
@@ -266,7 +350,15 @@ class PosturePredictor:
             result["status"] = "insufficient_data"
             return result
 
-        activity = self._classify(self.bundle["activity_model"], feature_vector)
+        model = self.bundle["activity_model"]
+        probabilities = dict(zip(model.classes_, model.predict_proba(feature_vector.reshape(1, -1))[0]))
+        best = max(probabilities, key=probabilities.get)
+        activity = (str(best), round(float(probabilities[best]), 3))
+        if self.track_transitions and best != "moving":
+            # Sitting or standing comes from the tracked position
+            self._fallback(self._times[-1], probabilities)
+            result["position"] = self.position
+            activity = (self.position, round(float(probabilities.get(self.position, 0.0)), 3))
         result["activity"], result["activity_confidence"] = activity
 
         if activity[0] != "seated":

@@ -1,8 +1,9 @@
 """Train and save the two-stage model the live predictor uses.
 
-Stage 1, activity: seated, standing or moving. No calibration, because
-subtracting a seated baseline removes the tilt that separates sitting from
-standing.
+Stage 1, activity: seated, standing or moving, uncalibrated. (Calibrating it
+raised held-out standing recall only from 42% to 49% on the Bluetooth
+participants. Sitting versus standing is mostly decided by the transition
+tracking in live_predictor.py; stage 1 supplies "moving" and the fallback.)
 Stage 2, seated posture: upright, slouch, forward lean or tech neck, on
 features calibrated against the wearer's upright baseline. Only asked when
 stage 1 says seated.

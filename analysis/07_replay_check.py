@@ -1,14 +1,15 @@
 """Replay the phone app recordings through the live predictor.
 
 Usage:
-    python analysis/07_replay_check.py                    # both checks (about 15 minutes)
+    python analysis/07_replay_check.py                    # both checks (about 10 minutes)
     python analysis/07_replay_check.py --features-only    # check 1 only
 
 Input:  data/P07_Data ... data/P13_data (raw app recordings: brace, headphone)
         data/processed/window_features.csv, session_baselines.csv
 Output: results/replay_feature_check.csv   (check 1, per recording)
         results/replay_predictions.csv     (check 2, every prediction)
-        results/replay_summary.csv         (check 2, by smoothing and training set)
+        results/replay_summary.csv         (check 2, by model and smoothing)
+        results/replay_transitions.csv     (check 2, every detected rise or drop of the head)
 
 Check 1, same features: every raw app recording is streamed sample by sample
 through PosturePredictor, and its windows are compared with the ones the
@@ -17,14 +18,17 @@ to floating-point precision.
 
 Check 2, live-style accuracy: for each Bluetooth participant (the setup the
 live system uses), a model is trained without them. Their recordings are
-joined into one continuous stream, starting with seated_upright, whose first
-10 seconds calibrate the predictor. A prediction is made every 0.5 s, as
-live. Two training sets are compared: all 12 other participants, and only
-the 6 other Bluetooth ones.
+joined into one continuous stream: seated_upright first, whose first 10
+seconds calibrate the predictor, the other holds in random order, and
+sit_to_stand last. Wherever the stream goes from sitting to standing or back,
+one real transition cut from their own sit_to_stand recording is put in
+between, so the predictor's sit/stand tracking can be tested. A prediction
+is made every 0.5 s, as live. Compared: models trained on the 6 other
+Bluetooth participants (with and without transition tracking) and on all 12
+other participants.
 """
 
 import argparse
-import re
 import time
 from pathlib import Path
 
@@ -34,12 +38,12 @@ import pandas as pd
 import features
 from data_sources import parse_filename
 from live_model import POSTURE_CLASSES, train_bundle
-from live_predictor import BRACE_FIELDS, PosturePredictor, majority_vote
+from live_predictor import PosturePredictor, majority_vote
+from replay_sessions import APP_PARTICIPANTS, activity_truth, app_recordings, feed, load_events, session_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_DIR = ROOT / "data" / "processed"
 RESULTS_DIR = ROOT / "results"
-APP_PARTICIPANTS = ["P07", "P08", "P09", "P10", "P11", "P12", "P13"]
 SMOOTHING_OPTIONS = [1, 3, 5, 7, 9]
 HOP_MS = 500
 
@@ -52,59 +56,6 @@ baselines = pd.read_csv(PROCESSED_DIR / "session_baselines.csv")
 MEAN_COLUMNS = [c for c in windows.columns if c.startswith("mean_")]
 FEATURE_COLUMNS = MEAN_COLUMNS + [c for c in windows.columns if c.startswith("std_")]
 SENSOR_COLUMNS = [c[len("mean_"):] for c in MEAN_COLUMNS]
-
-
-def app_recordings(participant):
-    """Brace files that were converted for training: named like the
-    training recordings and with a headphone file. Others were never
-    converted ('P10_s1_seated_slouch 2.csv' for its name; P11 seated_lean_right
-    and P12 standing_tech_neck have no headphone file)."""
-    folder = next(ROOT.glob(f"data/{participant}_[Dd]ata"))
-    return sorted(
-        p for p in folder.glob(f"{participant}_*.csv")
-        if not p.stem.endswith(("_headphone", "_metadata"))
-        and re.fullmatch(r"P\d+_s\d+_[a-z_]+", p.stem)
-        and p.with_name(p.stem + "_headphone.csv").exists()
-    )
-
-
-def load_events(brace_file, offset_ms=0.0, overlap_only=False, order="time"):
-    """Both streams of one app recording as a single list of
-    (time_ms, kind, sample).
-
-    order="time": sorted by sample time. order="arrival": in the order the
-    phone received them, as live; brace samples come in Bluetooth bursts.
-    overlap_only keeps just the span where both streams have data, so
-    recordings can be joined without a gap: the headphone stream usually
-    runs a few hundred ms past the brace one."""
-    brace = pd.read_csv(brace_file)
-    head = pd.read_csv(brace_file.with_name(brace_file.stem + "_headphone.csv"))
-    if overlap_only:
-        start = max(brace["timestamp_ms"].min(), head["timestamp_ms"].min())
-        end = min(brace["timestamp_ms"].max(), head["timestamp_ms"].max())
-        brace = brace[brace["timestamp_ms"].between(start, end)]
-        head = head[head["timestamp_ms"].between(start, end)]
-    head_fields = list(features.HEADPHONE_FIELDS)
-    events = [(r, t + offset_ms, "brace", row) for r, t, row in
-              zip(brace["phone_receive_time_s"], brace["timestamp_ms"],
-                  brace[BRACE_FIELDS].to_dict("records"))]
-    events += [(r, t + offset_ms, "head", row) for r, t, row in
-               zip(head["phone_receive_time_s"], head["timestamp_ms"],
-                   head[head_fields].to_dict("records"))]
-    if order == "arrival":
-        # Stable sort keeps each stream's own order for equal receive times
-        events.sort(key=lambda e: e[0])
-    else:
-        events.sort(key=lambda e: (e[1], e[2] == "brace"))
-    return [e[1:] for e in events]
-
-
-def feed(predictor, event):
-    time_ms, kind, sample = event
-    if kind == "brace":
-        predictor.add_brace(time_ms, sample)
-    else:
-        predictor.add_headphone(time_ms, sample)
 
 
 # ----------------------------------------------------------------------
@@ -207,58 +158,30 @@ def final_label(posture):
         return POSTURE_CLASSES[posture]
     if posture.startswith("standing"):
         return "standing"
-    if posture == "sit_to_stand":
+    if posture in ("sit_to_stand", "stand_up", "sit_down"):
         return "moving"
     return None
 
 
-def activity_truth(posture):
-    if posture.startswith(("seated", "neck")):
-        return "seated"
-    if posture.startswith("standing"):
-        return "standing"
-    return "moving"
-
-
-def two_stage(bundle, feature_rows, baseline, calibrated):
-    """Batch version of PosturePredictor.predict's raw label. calibrated:
-    which rows came after calibration finished; before it, a seated window
-    is reported as just 'seated'."""
-    activity = bundle["activity_model"].predict(feature_rows)
-    labels = activity.astype(object)
-    seated = (activity == "seated") & calibrated
-    if seated.any():
-        calibrated = feature_rows[seated].copy()
-        calibrated[:, : len(baseline)] -= baseline
-        labels[seated] = bundle["posture_model"].predict(calibrated)
-    return labels
-
-
-def stream_participant(participant, bundle, rng):
-    """One continuous session: seated_upright first (calibration), then the
-    other recordings in random order."""
-    files = app_recordings(participant)
-    upright = [f for f in files if f.stem.endswith("_seated_upright")]
-    others = [f for f in files if f not in upright]
-    order = upright + list(rng.permutation(others))
-
-    predictor = PosturePredictor(bundle, smoothing=1, hop_ms=HOP_MS)
+def stream_session(participant, plan, bundle, track_transitions):
+    """Stream a planned session through the predictor, predicting every
+    hop as live. Returns one row per prediction."""
+    predictor = PosturePredictor(bundle, smoothing=1, hop_ms=HOP_MS, track_transitions=track_transitions)
     predictor.start_calibration()
     rows = []
-    vectors = []
     offset = 0.0
     session_start = None
     predict_seconds = []
+    segments = []
 
-    for brace_file in order:
-        posture = parse_filename(brace_file)[2]
-        events = load_events(brace_file, overlap_only=True, order="arrival")
-        # Shift so this recording starts 20 ms after the previous one ended
+    for segment, (posture, events) in enumerate(plan):
+        # Shift so this part starts 20 ms after the previous one ended
         first_time = min(e[0] for e in events)
         shift = offset - first_time + (20.0 if session_start is not None else 0.0)
-        recording_start = first_time + shift
+        segment_start = first_time + shift
         if session_start is None:
-            session_start = recording_start
+            session_start = segment_start
+        segments.append((segment_start, posture))
 
         for time_ms, kind, sample in events:
             feed(predictor, (time_ms + shift, kind, sample))
@@ -267,20 +190,27 @@ def stream_participant(participant, bundle, rng):
             if result is None:
                 continue
             predict_seconds.append(time.perf_counter() - started)
-            vector = predictor.latest_window_features()
-            vectors.append(vector)
             rows.append({
                 "participant": participant,
+                "segment": segment,
                 "posture": posture,
                 "session_s": (result["time_ms"] - session_start) / 1000,
-                "since_switch_s": (result["time_ms"] - recording_start) / 1000,
+                "since_switch_s": (result["time_ms"] - segment_start) / 1000,
                 "status": result["status"],
                 "raw_label": result["raw_label"],
                 "activity": result["activity"],
+                "position": result["position"],
             })
         offset = max(e[0] for e in events) + shift
 
-    return pd.DataFrame(rows), vectors, predictor.baseline, float(np.mean(predict_seconds))
+    # Which part of the session each accepted transition fell in
+    starts = np.array([s for s, _ in segments])
+    detections = []
+    for found in predictor.transitions:
+        segment = int(np.searchsorted(starts, found["time_ms"], side="right") - 1)
+        detections.append({**found, "participant": participant, "segment": segment,
+                           "posture": segments[segment][1]})
+    return pd.DataFrame(rows), detections, predictor.fallback_switches, float(np.mean(predict_seconds))
 
 
 def smooth(raw_labels, statuses, n):
@@ -299,40 +229,38 @@ def smooth(raw_labels, statuses, n):
 
 
 def summarize(predictions):
-    """Accuracy and delay for every training set and smoothing option."""
+    """Accuracy and delay for every model and smoothing option."""
     rows = []
     per_class = []
-    for (training, n), group in predictions.groupby(["training", "smoothing"]):
+    for (model, n), group in predictions.groupby(["model", "smoothing"], sort=False):
         group = group[group["scored"]]
         steady = group[group["since_switch_s"] >= features.WINDOW_SECONDS]
         has_class = steady["truth"].notna()
+        seated_classes = steady["truth"].isin(POSTURE_CLASSES.values())
+        holds = steady["activity_truth"].isin(["seated", "standing"])
 
         # Delay: from each switch until the reported label is first right
         delays = []
         never = 0
-        for (person, posture), recording in group.groupby(["participant", "posture"]):
-            truth = recording["truth"].iloc[0]
-            if truth is None or recording["since_switch_s"].min() > 1:
-                continue  # unscored class, or the calibration recording
-            right = recording[recording["label"] == truth]
+        for _, part in group[group["truth"].notna()].groupby(["participant", "segment"]):
+            truth = part["truth"].iloc[0]
+            if truth == "moving" or part["since_switch_s"].min() > 1:
+                continue  # transitions, or the calibration recording
+            right = part[part["label"] == truth]
             if right.empty:
                 never += 1
             else:
                 delays.append(right["since_switch_s"].iloc[0])
 
         rows.append({
-            "training": training,
+            "model": model,
             "smoothing": n,
+            "sitting_or_standing_accuracy": (
+                steady.loc[holds, "activity"] == steady.loc[holds, "activity_truth"]).mean(),
             "activity_accuracy": (steady["activity"] == steady["activity_truth"]).mean(),
             "label_accuracy": (steady.loc[has_class, "label"] == steady.loc[has_class, "truth"]).mean(),
             "seated_posture_accuracy": (
-                steady.loc[steady["truth"].isin(POSTURE_CLASSES.values()), "label"]
-                == steady.loc[steady["truth"].isin(POSTURE_CLASSES.values()), "truth"]
-            ).mean(),
-            "label_accuracy_without_upright": (
-                steady.loc[has_class & (steady["truth"] != "upright"), "label"]
-                == steady.loc[has_class & (steady["truth"] != "upright"), "truth"]
-            ).mean(),
+                steady.loc[seated_classes, "label"] == steady.loc[seated_classes, "truth"]).mean(),
             "label_changes_per_minute": (
                 (group["label"] != group.groupby("participant")["label"].shift()).sum()
                 / (len(group) * HOP_MS / 60000)
@@ -342,63 +270,99 @@ def summarize(predictions):
             "switches_never_right": never,
         })
         for truth, part in steady[has_class].groupby("truth"):
-            per_class.append({"training": training, "smoothing": n, "class": truth,
+            per_class.append({"model": model, "smoothing": n, "class": truth,
                               "recall": (part["label"] == truth).mean()})
     return pd.DataFrame(rows), pd.DataFrame(per_class)
 
 
+def summarize_transitions(predictions, detections):
+    """How the tracked position did at each inserted transition, and how
+    often a transition was accepted where there was none."""
+    rows = []
+    for model, group in predictions[predictions["position"].notna()].groupby("model", sort=False):
+        group = group[group["smoothing"] == 1]
+        found = detections[detections["model"] == model]
+        clips = group[group["posture"].isin(["stand_up", "sit_down"])][["participant", "segment", "posture"]]
+        clips = clips.drop_duplicates()
+        right = 0
+        delays = []
+        for _, clip in clips.iterrows():
+            target = "standing" if clip["posture"] == "stand_up" else "seated"
+            # The recording after the clip, from its start
+            after = group[(group["participant"] == clip["participant"])
+                          & (group["segment"] == clip["segment"] + 1)]
+            ok = after[after["position"] == target]
+            if not after.empty and after["position"].iloc[min(len(after) - 1, 4)] == target:
+                right += 1
+            if not ok.empty:
+                delays.append(ok["since_switch_s"].iloc[0])
+        accepted = found[found["accepted"]]
+        in_holds = accepted[~accepted["posture"].isin(["stand_up", "sit_down", "sit_to_stand"])]
+        hold_minutes = (group["posture"].map(activity_truth) != "moving").sum() * HOP_MS / 60000
+        rows.append({
+            "model": model,
+            "transitions": len(clips),
+            "position_right_2s_after": right,
+            "false_switches_in_holds": len(in_holds),
+            "minutes_of_holds": round(hold_minutes, 1),
+            "fallback_switches": int(group["fallback_switches"].iloc[0]),
+        })
+    return pd.DataFrame(rows)
+
+
 def check_live_accuracy():
     all_predictions = []
+    all_detections = []
+    fallbacks = {}
     for participant in APP_PARTICIPANTS:
         others = windows[windows["participant"] != participant]
-        bundles = {
-            "all_12_others": train_bundle(others, baselines),
-            "6_other_bluetooth": train_bundle(others[others["participant"].isin(APP_PARTICIPANTS)], baselines),
-        }
-        rng = np.random.default_rng(int(participant[1:]))
-        stream, vectors, baseline, predict_s = stream_participant(participant, bundles["all_12_others"], rng)
-
-        ok = (stream["status"] != "insufficient_data").to_numpy()
-        matrix = np.array([v for v in vectors if v is not None])
-        for training, bundle in bundles.items():
-            raw = stream["raw_label"].to_numpy(dtype=object).copy()
-            calibrated = (stream.loc[ok, "status"] == "ok").to_numpy()
-            raw[ok] = two_stage(bundle, matrix, baseline, calibrated)
-            if training == "all_12_others":
-                # The batch path must agree with the streaming predictor
-                agree = (raw[ok] == stream.loc[ok, "raw_label"].to_numpy()).mean()
-                assert agree == 1.0, f"{participant}: batch and streaming disagree on {1 - agree:.1%}"
+        bluetooth = train_bundle(others[others["participant"].isin(APP_PARTICIPANTS)], baselines)
+        everyone = train_bundle(others, baselines)
+        models = [
+            ("6 other Bluetooth", bluetooth, True),
+            ("6 other Bluetooth, no transition tracking", bluetooth, False),
+            ("all 12 others", everyone, True),
+        ]
+        plan = session_plan(participant, np.random.default_rng(int(participant[1:])))
+        for name, bundle, track in models:
+            stream, detections, fallback, predict_s = stream_session(participant, plan, bundle, track)
+            stream["model"] = name
+            fallbacks[name] = fallbacks.get(name, 0) + fallback
+            all_detections += [{**d, "model": name} for d in detections]
             for n in SMOOTHING_OPTIONS:
                 labelled = stream.copy()
-                labelled["raw_label"] = raw
-                labelled["label"] = smooth(raw, stream["status"], n)
-                labelled["training"] = training
+                labelled["label"] = smooth(stream["raw_label"], stream["status"], n)
                 labelled["smoothing"] = n
                 all_predictions.append(labelled)
-        print(f"Check 2: {participant} streamed ({len(stream)} predictions, "
+        print(f"Check 2: {participant} streamed ({len(stream)} predictions per model, "
               f"{predict_s * 1000:.1f} ms per prediction)")
 
     predictions = pd.concat(all_predictions, ignore_index=True)
     predictions["truth"] = predictions["posture"].map(final_label)
     predictions["activity_truth"] = predictions["posture"].map(activity_truth)
+    predictions["fallback_switches"] = predictions["model"].map(fallbacks)
     # Not scored: windows overlapping the calibration period, and moments
     # without enough data to predict
     window_start = predictions["session_s"] - features.WINDOW_SECONDS
     predictions["scored"] = (window_start >= features.BASELINE_SECONDS) & (
         predictions["status"] != "insufficient_data")
-    predictions.to_csv(RESULTS_DIR / "replay_predictions.csv", index=False)
+    predictions.drop(columns="fallback_switches").to_csv(RESULTS_DIR / "replay_predictions.csv", index=False)
+    detections = pd.DataFrame(all_detections)
+    detections.to_csv(RESULTS_DIR / "replay_transitions.csv", index=False)
 
     summary, per_class = summarize(predictions)
     summary.round(3).to_csv(RESULTS_DIR / "replay_summary.csv", index=False)
+    transition_summary = summarize_transitions(predictions, detections)
 
-    pd.set_option("display.width", 200)
+    pd.set_option("display.width", 220)
     print("\nCHECK 2: LIVE-STYLE ACCURACY ON HELD-OUT BLUETOOTH PARTICIPANTS")
     print("Accuracy counts predictions at least 2 s after a switch, so each window holds one posture.")
     print(summary.round(3).to_string(index=False))
     print("\nRecall by class:")
-    print(per_class.pivot_table(index=["training", "smoothing"], columns="class", values="recall")
+    print(per_class.pivot_table(index=["model", "smoothing"], columns="class", values="recall", sort=False)
           .round(2).to_string())
-    unsure = predictions[predictions["scored"]]
+    print("\nSitting/standing transitions (inserted from each person's own sit_to_stand recording):")
+    print(transition_summary.to_string(index=False))
     print(f"\nPredictions with insufficient data: "
           f"{(predictions['status'] == 'insufficient_data').mean():.1%}")
     return summary

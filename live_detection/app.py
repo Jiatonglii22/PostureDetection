@@ -4,6 +4,8 @@ import time
 import csv 
 import io 
 
+from bridge import BAD_LABELS, RECEIVER_PORT, LiveSession, start_receiver
+
 st.set_page_config(
     page_title="Live Posture Detection",
     layout="centered",
@@ -101,80 +103,66 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# session state 
+
+# live session: one predictor and the receiver the phone sends samples to.
+# cache_resource keeps them alive across reruns (shared by every browser tab,
+# so this is a single-wearer app)
+@st.cache_resource
+def get_live_session():
+    session = LiveSession()
+    start_receiver(session, port=RECEIVER_PORT)
+    return session
+
+try:
+    live = get_live_session()
+except RuntimeError as error:
+    st.error(str(error))
+    st.stop()
+
+# session state
 if "monitoring" not in st.session_state:
     st.session_state.monitoring = False
 
-if "posture_start" not in st.session_state:
-    st.session_state.posture_start = None
+if "bad_since" not in st.session_state:
+    st.session_state.bad_since = None
 
-if "history" not in st.session_state: 
-    st.session_state.history = [] 
-
-if "last_log_time" not in st.session_state: 
-    st.session_state.last_log_time = None 
-
-# prediction options 
-posture_options = [
-    "seated_upright", 
-    "seated_slouch", 
-    "seated_tech_neck", 
-    "seated_forward_lean", 
-    "seated_reclined", 
-    "seated_lean_left", 
-    "seated_lean_right",
-    "seated_twist", 
-    "standing_upright", 
-    "standing_slouch", 
-    "standing_tech_neck", 
-    "sit_to_stand", 
-    "neck_side_to_side", 
-    "neck_up_down", 
-    "neck_roll"
-]
-
-def reset_posture_timer():
-    st.session_state.posture_start = time.monotonic() 
-
-# TODO: change based on literature 
-THRESHOLD_SECONDS = 30 
-
+# names for the model's labels (see docs/live_inference.md, "Output format")
 POSTURE_NAMES = {
-    "seated_upright": "Seated Upright", 
-    "seated_slouch": "Seated Slouch", 
-    "seated_tech_neck": "Seated Tech Neck", 
-    "seated_forward_lean": "Seated Forward Lean", 
-    "seated_reclined": "Seated Recline", 
-    "seated_lean_left": "Seated Lean Left", 
-    "seated_lean_right": "Seated Lean Right",
-    "seated_twist": "Seated Twist", 
-    "standing_upright": "Standing Upright", 
-    "standing_slouch": "Standing Slouch", 
-    "standing_tech_neck": "Standing Tech Neck", 
-    "sit_to_stand": "Sit to Stand", 
-    "neck_side_to_side": "Neck Side to Side", 
-    "neck_up_down": "Neck Up and Down", 
-    "neck_roll": "Neck Roll"
+    "upright": "Seated Upright",
+    "slouch": "Seated Slouch",
+    "forward_lean": "Seated Forward Lean",
+    "tech_neck": "Seated Tech Neck",
+    "standing": "Standing",
+    "moving": "Moving",
+    "seated": "Seated",
 }
 
-# header and connection status 
-# TODO: sync the status to the actual sensors 
+# header and connection status
 st.markdown("""
 <div class="app-header">
     Posture Detection
 </div>
-
-<div class="connection-row">
-    <span class="connection">
-        <span class="check">🗹</span> Brace: Connected
-    </span>
-    <span class="connection">
-        <span class="check">🗹</span> AirPods: Connected
-    </span>
-</div>
 """, unsafe_allow_html=True)
 
-# live posture display 
+@st.fragment(run_every="1s")
+def connection_status():
+    connected = live.snapshot()["connected"]
+
+    def badge(name, ok):
+        mark = '<span class="check">🗹</span>' if ok else '<span style="color:#FF0000">☒</span>'
+        return f'<span class="connection">{mark} {name}: {"Connected" if ok else "Not connected"}</span>'
+
+    st.markdown(
+        '<div class="connection-row">'
+        + badge("Brace", connected["brace"])
+        + badge("AirPods", connected["headphone"])
+        + '</div>',
+        unsafe_allow_html=True
+    )
+
+connection_status()
+
+# live posture display
 # refresh this section once per second.
 @st.fragment(run_every="1s")
 def display_posture():
@@ -182,15 +170,27 @@ def display_posture():
         st.info("Monitoring is paused.")
         return
 
-    # simulated posture for interface development 
-    # TODO: replace with ML model output (we can add functions like in the comments to help)
-    # sensor_window = get_recent_sensor_data(seconds=2)
-    # features = extract_live_features(sensor_window) 
-    # prediction = model.predict(features) 
-    # current_posture = prediction[0] 
-    posture = "seated_slouch"
+    snap = live.snapshot()
+    result = snap["result"]
 
-    elapsed = (time.monotonic() - st.session_state.posture_start)
+    if not snap["receiving"]:
+        st.warning(f"Waiting for sensor data from the phone (port {RECEIVER_PORT}).")
+        return
+
+    if snap["calibrating"]:
+        st.markdown(
+            '<div class="section-title">Calibrating:</div>'
+            '<div class="posture-normal">Sit upright and still for 10 seconds.</div>',
+            unsafe_allow_html=True
+        )
+        st.progress(snap["calibration_progress"])
+        return
+
+    if result is None or result["label"] is None:
+        st.warning("Not enough sensor data right now: check the brace and AirPods.")
+        return
+
+    posture = result["label"]
 
     st.markdown(
             '<div class="section-title">Current Posture:</div>',
@@ -199,28 +199,43 @@ def display_posture():
 
     st.markdown(
         f'<div class="posture-label">'
-        f'{POSTURE_NAMES[posture]}</div>',
+        f'{POSTURE_NAMES.get(posture, posture)}</div>',
         unsafe_allow_html=True
     )
 
-    # check if the detected posture is concerning 
-    is_bad_posture = ("slouch" in posture or "tech_neck" in posture)
+    if not snap["calibrated"]:
+        st.markdown(
+            '<div class="posture-normal">Not calibrated: press Recalibrate '
+            'while sitting upright to see seated postures.</div>',
+            unsafe_allow_html=True
+        )
+        return
 
-    if is_bad_posture and elapsed >= THRESHOLD_SECONDS:
+    # how long the current bad posture has lasted, for display only.
+    # the alert itself uses the share of the last 30 s (see bridge.py),
+    # so a brief misreading doesn't restart it
+    is_bad_posture = posture in BAD_LABELS
+    now = time.monotonic()
+    if is_bad_posture and st.session_state.bad_since is None:
+        st.session_state.bad_since = now
+    elif not is_bad_posture:
+        st.session_state.bad_since = None
+
+    if snap["alert"]:
         st.markdown(
             '<div class="posture-warning">'
             '⚠ Correct your posture'
             '</div>',
             unsafe_allow_html=True
         )
-    elif is_bad_posture: 
+    elif is_bad_posture:
         st.markdown(
             f'<div class="posture-normal">'
-            f'Monitoring: {elapsed:.0f} seconds'
+            f'Monitoring: {now - st.session_state.bad_since:.0f} seconds'
             '</div>',
             unsafe_allow_html=True
         )
-    else: 
+    else:
         st.markdown(
             '<div class="posture-normal">'
             '✓ Good posture'
@@ -228,21 +243,9 @@ def display_posture():
             unsafe_allow_html=True
         )
 
-    # save one prediction per second 
-    now = time.monotonic() 
-
-    if(st.session_state.last_log_time is None or now - st.session_state.last_log_time >= 1):
-        st.session_state.history.append({
-            "elapsed_s": round(elapsed, 2), 
-            "posture": posture, 
-            "alert_active": (is_bad_posture and elapsed >= THRESHOLD_SECONDS)
-        })
-
-        st.session_state.last_log_time = now 
-
 display_posture()
 
-# sensor position diagram 
+# sensor position diagram
 st.markdown(
     '<div class="section-title">Sensor Position:</div>',
     unsafe_allow_html=True
@@ -279,40 +282,48 @@ sensor_svg = """
 
 st.image(sensor_svg, width="stretch")
 
-# start/stop and save buttons 
-col1, col2 = st.columns(2) 
+# start/stop, recalibrate and save buttons
+col1, col2, col3 = st.columns(3)
 
-with col1: 
-    if not st.session_state.monitoring: 
-        if st.button("Start", use_container_width=True):
-            st.session_state.monitoring = True 
-            st.session_state.posture_start = time.monotonic() 
-            st.session_state.history = [] 
-            st.session_state.last_log_time = None 
+with col1:
+    if not st.session_state.monitoring:
+        if st.button("Start", width="stretch"):
+            # new session: forget the previous one and calibrate first
+            live.reset()
+            live.start_calibration()
+            st.session_state.monitoring = True
+            st.session_state.bad_since = None
+            st.rerun()
+    else:
+        if st.button("Stop", width="stretch"):
+            st.session_state.monitoring = False
+            st.rerun()
 
-            st.rerun() 
-    else: 
-        if st.button("Stop", use_container_width=True): 
-            st.session_state.monitoring = False 
-            st.rerun() 
+with col2:
+    # e.g. after refitting the brace: sit upright, then press
+    if st.button("Recalibrate", width="stretch", disabled=not st.session_state.monitoring):
+        live.start_calibration()
+        st.session_state.bad_since = None
+        st.rerun()
 
-with col2: 
-    # export preidction history 
-    # TODO: can also add functionality to save raw IMU data 
-    output = io.StringIO() 
+with col3:
+    # export prediction history (refreshed when monitoring stops)
+    history = live.history_rows()
+    output = io.StringIO()
     writer = csv.DictWriter(
-        output, 
-        fieldnames=["elapsed_s", "posture", "alert_active"]
+        output,
+        fieldnames=["wall_time", "time_ms", "status", "label", "raw_label",
+                    "activity", "position", "posture_confidence"]
     )
 
-    writer.writeheader() 
-    writer.writerows(st.session_state.history)
+    writer.writeheader()
+    writer.writerows(history)
 
     st.download_button(
-        label="Save", 
-        data=output.getvalue(), 
-        file_name="posture_demo_session.csv", 
-        mime="text/csv", 
-        disabled=not bool(st.session_state.history), 
-        use_container_width=True 
+        label="Save",
+        data=output.getvalue(),
+        file_name="posture_session.csv",
+        mime="text/csv",
+        disabled=st.session_state.monitoring or not history,
+        width="stretch"
     )
